@@ -1,6 +1,6 @@
 use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode, header};
-use frank_api::app::build_router;
+use frank_api::app::{build_router, build_router_with_origins, parse_allowed_origins};
 use frank_api::firestore::FirestoreService;
 use serde_json::{Value, json};
 use tower::ServiceExt;
@@ -491,6 +491,57 @@ async fn cors_allows_gairal_and_localhost_origins() {
     );
 
     let denied = test_app(&server)
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .header(header::ORIGIN, "https://evil.example")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert!(
+        denied
+            .headers()
+            .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
+            .is_none()
+    );
+}
+
+#[tokio::test]
+async fn cors_allows_configured_allowed_origins() {
+    let server = MockServer::start().await;
+    mock_query(&server, ResponseTemplate::new(200).set_body_json(json!([]))).await;
+
+    let origins = parse_allowed_origins(
+        "https://web-773406523557.europe-west1.run.app, https://preview.example ;  ",
+    );
+    let firestore = FirestoreService::with_base_url(format!("{}/v1", server.uri()), "test-project");
+    let app = build_router_with_origins(firestore, origins);
+
+    let allowed = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .header(
+                    header::ORIGIN,
+                    "https://web-773406523557.europe-west1.run.app",
+                )
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        allowed
+            .headers()
+            .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
+            .and_then(|v| v.to_str().ok()),
+        Some("https://web-773406523557.europe-west1.run.app")
+    );
+
+    let denied = app
         .oneshot(
             Request::builder()
                 .uri("/works")

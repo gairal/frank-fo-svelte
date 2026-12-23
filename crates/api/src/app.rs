@@ -9,14 +9,34 @@ use tower_http::trace::TraceLayer;
 use crate::error::ApiError;
 use crate::firestore::FirestoreService;
 
-/// Builds the Axum router with all API endpoints, CORS, and HTTP tracing.
+/// Parses a comma-, semicolon-, or whitespace-separated list of CORS origins.
+#[must_use]
+pub fn parse_allowed_origins(raw: &str) -> Vec<String> {
+    raw.split(|c: char| c == ',' || c == ';' || c.is_whitespace())
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+/// Builds the Axum router with default CORS origins, endpoints, and HTTP tracing.
 pub fn build_router(firestore: FirestoreService) -> Router {
+    build_router_with_origins(firestore, Vec::new())
+}
+
+/// Builds the Axum router with additional allowed CORS origins, endpoints, and HTTP tracing.
+pub fn build_router_with_origins(
+    firestore: FirestoreService,
+    allowed_origins: Vec<String>,
+) -> Router {
     let cors = CorsLayer::new()
         .allow_methods([Method::GET])
-        .allow_origin(AllowOrigin::predicate(|origin, _| {
-            origin
-                .to_str()
-                .is_ok_and(|value| value.contains("gairal.") || value == "http://localhost:3000")
+        .allow_origin(AllowOrigin::predicate(move |origin, _| {
+            origin.to_str().is_ok_and(|value| {
+                value.contains("gairal.")
+                    || value == "http://localhost:3000"
+                    || allowed_origins.iter().any(|allowed| allowed == value)
+            })
         }));
 
     Router::new()
