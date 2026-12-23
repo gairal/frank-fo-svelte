@@ -1,0 +1,14 @@
+{
+  "exports": {
+    ".": "./index.ts"
+  },
+  "main": "index.ts",
+  "module": "index.ts",
+  "name": "@frank/types",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

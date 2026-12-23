@@ -40,6 +40,10 @@
         "supertest": "^7.0.0",
       },
     },
+    "packages/types": {
+      "name": "@frank/types",
+      "version": "0.1.0",
+    },
     "packages/web": {
       "name": "@frank/web",
       "version": "5.0.0",
@@ -344,6 +348,8 @@
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@3.59.1", "", { "os": "win32", "cpu": "x64" }, "sha512-F+ZPl1wdSDRx2kRnTi+0U0jwUHDihmeITSfmhQzczpqB8XD2K8iZhaMaLXm4B76MQyUmxsiBKv7nMwhjZhphVw=="],
 
     "@frank/api": ["@frank/api@workspace:packages/api"],
+
+    "@frank/types": ["@frank/types@workspace:packages/types"],
 
     "@frank/web": ["@frank/web@workspace:packages/web"],
 

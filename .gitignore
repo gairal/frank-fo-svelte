@@ -4,6 +4,7 @@ dist/
 /.fallow/
 node_modules/
 public/build/
+target/
 
 .DS_Store
 .eslintcache
