@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "checkJs": false,
+    "resolveJsonModule": false,
+    "types": ["google.maps", "gtag.js"],
+    "useDefineForClassFields": true
+  },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+  "exclude": ["node_modules/*", "public/*"],
+  "extends": ["@tsconfig/svelte/tsconfig.json", "../../tsconfig.options.json"],
+  "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"]
+}

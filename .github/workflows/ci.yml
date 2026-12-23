@@ -49,7 +49,9 @@ jobs:
           path: |
             node_modules/.vite
             node_modules/.cache
-          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'vite.config.js') }}
+            packages/web/node_modules/.vite
+            packages/web/node_modules/.cache
+          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'packages/web/vite.config.js') }}
           restore-keys: |
             vite-${{ runner.os }}-
       - run: bun run test

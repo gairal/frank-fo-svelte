@@ -10,9 +10,7 @@ __tests__
 !app.yaml
 !index.html
 !package.json
-!postcss.config.cjs
 !svelte.config.js
-!tailwind.config.cjs
 !tsconfig.json
 !vite.config.js
-!bun.lockb
+!bun.lock

@@ -3,11 +3,14 @@
   "duplicates": {
     "minOccurrences": 3
   },
-  "entry": ["svelte.config.js"],
+  "entry": ["packages/web/svelte.config.js"],
   "ignoreBinaries": ["gcloud"],
   "ignorePatterns": [".agents/**"],
   "rules": {
     "boundary-violation": "off",
     "policy-violation": "off"
+  },
+  "workspaces": {
+    "packages": ["packages/web"]
   }
 }
