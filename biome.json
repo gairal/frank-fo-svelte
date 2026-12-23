@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "files": {
     "ignore": ["dist", "node_modules"]
   },
@@ -15,8 +15,6 @@
       "all": true,
       "nursery": {
         "all": true,
-        "useExplicitLengthCheck": "off",
-        "useImportExtensions": "off",
         "useImportRestrictions": "off"
       },
       "performance": {
@@ -33,12 +31,14 @@
           "correctness": {
             "noUndeclaredVariables": "off",
             "noUnusedImports": "off",
-            "noUnusedVariables": "off"
+            "noUnusedVariables": "off",
+            "useImportExtensions": "off"
           },
           "style": {
             "noRestrictedGlobals": "off",
             "useConst": "off",
-            "useFilenamingConvention": "off"
+            "useFilenamingConvention": "off",
+            "useExplicitLengthCheck": "off"
           },
           "suspicious": {
             "noGlobalAssign": "off"
