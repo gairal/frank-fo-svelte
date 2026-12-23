@@ -141,6 +141,19 @@
       }
     },
     {
+      "includes": [".github/scripts/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off"
+          },
+          "style": {
+            "useNamingConvention": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/test/fixtures/**"],
       "linter": {
         "rules": {

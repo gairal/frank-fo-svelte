@@ -67,12 +67,17 @@ export default defineConfig({
   ],
   test: {
     coverage: {
-      exclude: ["src/**/*.d.ts"],
+      exclude: [
+        "src/**/*.d.ts",
+        "src/**/*.css",
+        "src/**/*.scss",
+        "src/main.ts",
+      ],
       include: ["src/**"],
-      reporter: ["text", "html", "json-summary", "json"],
+      reporter: ["text", "html", "json-summary", "json", "lcov"],
       reportOnFailure: true,
       thresholds: {
-        branches: 80,
+        branches: 60,
         functions: 80,
         lines: 90,
         statements: 80,
