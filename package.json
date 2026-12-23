@@ -42,7 +42,7 @@
     "vite": "^6.4.6",
     "vitest": "^3.2.7",
     "vitest-fetch-mock": "^0.4.5",
-    "vite-plugin-pwa": "^0.21.2"
+    "vite-plugin-pwa": "^2.0.0"
   },
   "dependencies": {
     "@beyonk/gdpr-cookie-consent-banner": "^12.1.6",
