@@ -20,7 +20,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lockb') }}
+          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
             bun-cache-${{ runner.os }}-${{ runner.arch }}-
       - run: bun install --frozen-lockfile
@@ -39,7 +39,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lockb') }}
+          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
             bun-cache-${{ runner.os }}-${{ runner.arch }}-
       - run: bun install --frozen-lockfile
@@ -49,7 +49,7 @@ jobs:
           path: |
             node_modules/.vite
             node_modules/.cache
-          key: vite-${{ runner.os }}-${{ hashFiles('bun.lockb', 'vite.config.js') }}
+          key: vite-${{ runner.os }}-${{ hashFiles('bun.lock', 'vite.config.js') }}
           restore-keys: |
             vite-${{ runner.os }}-
       - run: bun run test
@@ -65,7 +65,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
-          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lockb') }}
+          key: bun-cache-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
             bun-cache-${{ runner.os }}-${{ runner.arch }}-
       - run: bun install --frozen-lockfile
