@@ -7,6 +7,7 @@
     "moduleResolution": "nodenext",
     "noEmit": false,
     "outDir": "./dist",
+    "rootDir": "./src",
     "target": "ESNext",
     "types": ["node", "vitest/globals"],
     "verbatimModuleSyntax": false
