@@ -1,24 +1,25 @@
 import { render, screen } from "@testing-library/svelte";
-import { beforeEach, expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch.ts";
 import { skillsFixtures } from "../../../../test/fixtures/skill.ts";
-import { skills } from "../../../stores/index.ts";
+import { createResumeData } from "../../../resumeData.ts";
 import Skills from "../index.svelte";
 
 const fixture = skillsFixtures();
 const [firstResult] = fixture;
 
-const subject = () => render(Skills);
+const subject = (data: ReturnType<typeof createResumeData>) =>
+  render(Skills, { props: { data } });
 
-beforeEach(() => {
-  skills.set([]);
-  fetchMock.resetMocks();
-});
-
-it("displays skills cards", async () => {
-  fetchMock.mockOnce(JSON.stringify(fixture));
-  subject();
+it("displays skills cards and caches across remounts", async () => {
+  const transport = vi
+    .fn()
+    .mockResolvedValue(new Response(JSON.stringify(fixture), { status: 200 }));
+  const data = createResumeData({
+    baseUrl: "https://api.example/",
+    transport,
+  });
+  subject(data);
 
   // loader is displayed until we get results
   await screen.findByRole("alert");
@@ -29,12 +30,21 @@ it("displays skills cards", async () => {
 
   // loader is not displayed anymore after receiving result
   expect(screen.queryByRole("alert")).toBeNull();
+
+  // remount uses cached data without re-fetching
+  subject(data);
+  expect(transport).toHaveBeenCalledTimes(1);
 });
 
-it("skips fetch when skills store is already populated", async () => {
-  skills.set(fixture);
-  subject();
+it("displays error message when loading skills fails", async () => {
+  const transport = vi.fn().mockRejectedValue(new Error("skills unavailable"));
+  const data = createResumeData({
+    baseUrl: "https://api.example/",
+    transport,
+  });
+  subject(data);
 
-  await screen.findByText(firstResult!.label);
-  expect(fetchMock).not.toHaveBeenCalled();
+  expect(
+    (await screen.findByText("skills unavailable")).getAttribute("role"),
+  ).toBe("alert");
 });

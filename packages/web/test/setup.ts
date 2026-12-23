@@ -1,10 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
-import { afterEach, vi } from "vitest";
-import createFetchMock from "vitest-fetch-mock";
-
-const fetchMocker = createFetchMock(vi);
-fetchMocker.enableMocks();
+import { vi } from "vitest";
 
 // jsdom does not implement Web Animations API used by Svelte 5 transitions
 if (typeof Element !== "undefined" && !Element.prototype.animate) {
@@ -33,7 +29,3 @@ if (typeof Element !== "undefined" && !Element.prototype.animate) {
     return animation;
   });
 }
-
-afterEach(() => {
-  fetchMocker.mockClear();
-});

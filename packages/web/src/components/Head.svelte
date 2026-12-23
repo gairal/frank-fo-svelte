@@ -1,8 +1,12 @@
 <script lang="ts">
-import { title } from "../stores/appStore.ts";
+interface Props {
+  title: string;
+}
+
+let { title }: Props = $props();
 
 const pageTitle = $derived(
-  $title ? `Frank Gairal \u2014 ${$title}` : "Frank Gairal",
+  title ? `Frank Gairal \u2014 ${title}` : "Frank Gairal",
 );
 
 $effect(() => {
