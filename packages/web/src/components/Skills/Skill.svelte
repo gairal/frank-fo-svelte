@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { SkillByCategory } from "../../types.ts";
+import type { SkillByCategory } from "@frank/types";
 import Card from "../Card.svelte";
 import H2 from "../H2.svelte";
 import Progress from "./Progress.svelte";

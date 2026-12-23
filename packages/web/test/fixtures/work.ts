@@ -1,4 +1,4 @@
-import type { Work } from "../../src/types.ts";
+import type { Work } from "@frank/types";
 
 export const worksFixture = (): Work[] => [
   {

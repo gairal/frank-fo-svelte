@@ -5,12 +5,12 @@
   },
   "entry": ["packages/web/svelte.config.js"],
   "ignoreBinaries": ["gcloud"],
-  "ignorePatterns": [".agents/**", "packages/types/**"],
+  "ignorePatterns": [".agents/**", "packages/types/generated/**"],
   "rules": {
     "boundary-violation": "off",
     "policy-violation": "off"
   },
   "workspaces": {
-    "packages": ["packages/web", "packages/api"]
+    "packages": ["packages/web", "packages/types"]
   }
 }

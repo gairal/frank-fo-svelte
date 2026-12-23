@@ -1,12 +1,11 @@
-import { writable } from "svelte/store";
-
 import type {
   Education,
   Interest,
   SkillByCategory,
   Travel,
   Work,
-} from "../types.ts";
+} from "@frank/types";
+import { writable } from "svelte/store";
 
 /**
  * service results

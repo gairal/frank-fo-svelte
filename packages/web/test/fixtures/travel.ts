@@ -1,4 +1,4 @@
-import type { Travel } from "../../src/types.ts";
+import type { Travel } from "@frank/types";
 
 export const travelsFixture = (): Travel[] => [
   { coordinates: { latitude: 48.8566, longitude: 2.352_22 }, place: "Paris" },
