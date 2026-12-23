@@ -122,7 +122,7 @@
       }
     },
     {
-      "includes": ["**/*.config.{js,cjs}", "vite.config.js"],
+      "includes": ["**/*.config.{js,cjs,mjs}", "vite.config.js"],
       "linter": {
         "rules": {
           "complexity": { "useLiteralKeys": "off" },
@@ -140,10 +140,24 @@
       }
     },
     {
+      "includes": ["packages/api/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off",
+            "noProcessGlobal": "off",
+            "useImportExtensions": "off"
+          },
+          "style": { "noProcessEnv": "off" }
+        }
+      }
+    },
+    {
       "includes": ["**/test/fixtures/**"],
       "linter": {
         "rules": {
-          "complexity": { "noExcessiveLinesPerFunction": "off" }
+          "complexity": { "noExcessiveLinesPerFunction": "off" },
+          "style": { "noExcessiveLinesPerFile": "off" }
         }
       }
     }

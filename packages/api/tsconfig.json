@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "types": ["vitest/globals"]
+  },
+  "exclude": [
+    "./__mocks__",
+    "./dist/**/*",
+    "./node_modules",
+    "./src/**/__tests__"
+  ],
+  "extends": "@tsconfig/node20/tsconfig.json",
+  "include": ["src/**/*.ts"]
+}
