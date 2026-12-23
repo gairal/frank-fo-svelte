@@ -1,4 +1,4 @@
-import type { Education } from "../../src/types";
+import type { Education } from "../../src/types.ts";
 
 export const educationsFixture = (): Education[] => [
   {

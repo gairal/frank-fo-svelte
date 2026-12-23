@@ -2,7 +2,7 @@ import { registerSW } from "virtual:pwa-register";
 import { mount } from "svelte";
 
 import App from "./App.svelte";
-import { isMapReady } from "./stores/appStore";
+import { isMapReady } from "./stores/appStore.ts";
 import "./scss/global.scss";
 
 registerSW();

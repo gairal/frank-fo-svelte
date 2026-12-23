@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { expect, test as it } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch";
-import { educationsFixture } from "../../../../test/fixtures/education";
+import { fetchMock } from "../../../../test/fetch.ts";
+import { educationsFixture } from "../../../../test/fixtures/education.ts";
 import Education from "../index.svelte";
 
 const fixture = educationsFixture();
@@ -16,7 +16,7 @@ const subject = () => {
   return user;
 };
 
-test("displays education cards", async () => {
+it("displays education cards", async () => {
   fetchMock.once(JSON.stringify(fixture));
   const user = subject();
 

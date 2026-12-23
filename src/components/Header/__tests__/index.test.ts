@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { expect, test } from "vitest";
+import { expect, test as it } from "vitest";
 
 import Header from "../index.svelte";
 
@@ -10,7 +10,7 @@ const subject = () => {
   return user;
 };
 
-test("can open the navigation menu", async () => {
+it("can open the navigation menu", async () => {
   const user = subject();
 
   await user.click(await screen.findByRole("button", { name: "menu" }));
@@ -24,7 +24,7 @@ test("can open the navigation menu", async () => {
   expect(screen.getAllByRole("link", { name: "Skills" })).toHaveLength(2);
 });
 
-test("can open the more menu", async () => {
+it("can open the more menu", async () => {
   const user = subject();
 
   await user.click(await screen.findByRole("button", { name: "more" }));

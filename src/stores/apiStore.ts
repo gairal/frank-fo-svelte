@@ -6,7 +6,7 @@ import type {
   SkillByCategory,
   Travel,
   Work,
-} from "../types";
+} from "../types.ts";
 
 /**
  * service results

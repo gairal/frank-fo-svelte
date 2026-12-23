@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 
-import { fetchData } from "../../fetch";
-import { educations, title } from "../../stores/index";
+import { fetchData } from "../../fetch.ts";
+import { educations, title } from "../../stores/index.ts";
 import Loader from "../Loader.svelte";
 import XpCard from "../XpCard.svelte";
 
@@ -16,7 +16,16 @@ onMount(() => {
 </script>
 
 <section class={["p-2 sm:p-4 pb-0", { "h-full": !$educations.length }]}>
-  {#each $educations as { dateIn, dateOut, diploma, extra, image, name, place, shortDescription } (name)}
+  {#each $educations as {
+    dateIn,
+    dateOut,
+    diploma,
+    extra,
+    image,
+    name,
+    place,
+    shortDescription,
+  } (name)}
     {#if extra}
       <XpCard
         {dateIn}

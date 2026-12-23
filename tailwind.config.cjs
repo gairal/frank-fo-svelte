@@ -1,6 +1,7 @@
 "use strict";
 module.exports = {
   content: ["./index.html", "./src/**/*.svelte"],
+  plugins: [],
   theme: {
     extend: {
       fontFamily: {
@@ -8,5 +9,4 @@ module.exports = {
       },
     },
   },
-  plugins: [],
 };

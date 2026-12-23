@@ -1,25 +1,27 @@
 {
-  "extends": "@tsconfig/svelte/tsconfig.json",
-  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": {
-    "forceConsistentCasingInFileNames": true,
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": false,
-    "strict": true,
-    "target": "ESNext",
-    "types": ["google.maps", "gtag.js"],
-    "useDefineForClassFields": true,
     /**
      * Typecheck JS in `.svelte` and `.js` files by default.
      * Disable checkJs if you'd like to use dynamic types in JS.
      * Note that setting allowJs false does not prevent the use
      * of JS in `.svelte` files.
      */
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "checkJs": false,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "resolveJsonModule": false,
+    "strict": true,
+    "target": "ESNext",
+    "types": ["google.maps", "gtag.js"],
+    "useDefineForClassFields": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"],
-  "exclude": ["node_modules/*", "__sapper__/*", "public/*"]
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+  "exclude": ["node_modules/*", "__sapper__/*", "public/*"],
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"]
 }

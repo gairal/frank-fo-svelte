@@ -1,19 +1,22 @@
-import type { Travel } from "../../src/types";
+import type { Travel } from "../../src/types.ts";
 
 export const travelsFixture = (): Travel[] => [
-  { coordinates: { latitude: 48.8566, longitude: 2.35222 }, place: "Paris" },
+  { coordinates: { latitude: 48.8566, longitude: 2.352_22 }, place: "Paris" },
   {
-    coordinates: { latitude: 43.4832, longitude: -1.55862 },
+    coordinates: { latitude: 43.4832, longitude: -1.558_62 },
     place: "Biarritz",
   },
-  { coordinates: { latitude: 43.3594, longitude: -1.76613 }, place: "Hendaye" },
   {
-    coordinates: { latitude: 41.3879, longitude: 2.16991 },
+    coordinates: { latitude: 43.3594, longitude: -1.766_13 },
+    place: "Hendaye",
+  },
+  {
+    coordinates: { latitude: 41.3879, longitude: 2.169_91 },
     place: "Barcelone",
   },
-  { coordinates: { latitude: 47.5574, longitude: 7.59259 }, place: "Bale" },
+  { coordinates: { latitude: 47.5574, longitude: 7.592_59 }, place: "Bale" },
   {
-    coordinates: { latitude: 52.3702, longitude: 4.89517 },
+    coordinates: { latitude: 52.3702, longitude: 4.895_17 },
     place: "Amsterdam",
   },
   { coordinates: { latitude: 39.7177, longitude: 21.6422 }, place: "Meteora" },
@@ -36,9 +39,9 @@ export const travelsFixture = (): Travel[] => [
     coordinates: { latitude: -12.9704, longitude: -38.5124 },
     place: "Salvador",
   },
-  { coordinates: { latitude: -0.21667, longitude: -78.5166 }, place: "Quito" },
+  { coordinates: { latitude: -0.216_67, longitude: -78.5166 }, place: "Quito" },
   {
-    coordinates: { latitude: 0.625626, longitude: 90.3579 },
+    coordinates: { latitude: 0.625_626, longitude: 90.3579 },
     place: "Galapagos",
   },
   { coordinates: { latitude: 28.6353, longitude: 77.225 }, place: "New Delhi" },
@@ -107,23 +110,23 @@ export const travelsFixture = (): Travel[] => [
     place: "Pulau Perenthian",
   },
   {
-    coordinates: { latitude: 2.78492, longitude: 104.204 },
+    coordinates: { latitude: 2.784_92, longitude: 104.204 },
     place: "Pulau Tioman",
   },
   {
-    coordinates: { latitude: 3.13899, longitude: 101.687 },
+    coordinates: { latitude: 3.138_99, longitude: 101.687 },
     place: "Kuala Lumpur",
   },
   {
-    coordinates: { latitude: 7.79723, longitude: 110.369 },
+    coordinates: { latitude: 7.797_23, longitude: 110.369 },
     place: "Yogyakarta",
   },
   {
-    coordinates: { latitude: 6.21155, longitude: 106.845 },
+    coordinates: { latitude: 6.211_55, longitude: 106.845 },
     place: "Jakarta",
   },
   {
-    coordinates: { latitude: 0.26691, longitude: 100.383 },
+    coordinates: { latitude: 0.266_91, longitude: 100.383 },
     place: "Bukittinggi",
   },
   {
@@ -131,21 +134,27 @@ export const travelsFixture = (): Travel[] => [
     place: "Danau Toba",
   },
   {
-    coordinates: { latitude: 5.88018, longitude: 95.2533 },
+    coordinates: { latitude: 5.880_18, longitude: 95.2533 },
     place: "Pulau Weh",
   },
   { coordinates: { latitude: 8.4974, longitude: 115.266 }, place: "Ubud" },
-  { coordinates: { latitude: 8.24198, longitude: 115.375 }, place: "Batur" },
+  { coordinates: { latitude: 8.241_98, longitude: 115.375 }, place: "Batur" },
   {
     coordinates: { latitude: 8.7278, longitude: 115.544 },
     place: "Nusa Penida",
   },
   {
-    coordinates: { latitude: 37.7704433522854, longitude: 122.42374420166 },
+    coordinates: {
+      latitude: 37.770_443_352_285_4,
+      longitude: 122.423_744_201_66,
+    },
     place: "San Francisco",
   },
   {
-    coordinates: { latitude: 39.0916996131046, longitude: 120.031127929688 },
+    coordinates: {
+      latitude: 39.091_699_613_104_6,
+      longitude: 120.031_127_929_688,
+    },
     place: "Tahoe",
   },
 ];

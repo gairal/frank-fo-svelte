@@ -1,2 +1,2 @@
-export * from "./apiStore";
-export * from "./appStore";
+export * from "./apiStore.ts";
+export * from "./appStore.ts";

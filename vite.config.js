@@ -65,16 +65,16 @@ export default defineConfig({
   ],
   test: {
     coverage: {
+      exclude: ["src/**/*.d.ts"],
+      include: ["src/**"],
       reporter: ["text", "html", "json-summary", "json"],
       reportOnFailure: true,
       thresholds: {
-        lines: 90,
         branches: 80,
         functions: 80,
+        lines: 90,
         statements: 80,
       },
-      include: ["src/**"],
-      exclude: ["src/**/*.d.ts"],
     },
     environment: "jsdom",
     include: ["src/**/*.test.ts"],

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { test, vi } from "vitest";
+import { test as it, vi } from "vitest";
 
-import { fetchMock } from "../../test/fetch";
+import { fetchMock } from "../../test/fetch.ts";
 import App from "../App.svelte";
 
 const subject = async () => {
@@ -18,7 +18,7 @@ const subject = async () => {
 // avoid logging the network error below
 vi.spyOn(console, "error").mockReturnValue(undefined);
 
-test("displays default vue", async () => {
+it("displays default vue", async () => {
   fetchMock.mockResponse(JSON.stringify([]));
   await subject();
 
@@ -35,7 +35,7 @@ test("displays default vue", async () => {
   await screen.findByRole("heading", { name: "Work" });
 });
 
-test("routes requests", async () => {
+it("routes requests", async () => {
   fetchMock.mockRejectOnce(new Error("NETWORK ERROR"));
   const user = await subject();
 
