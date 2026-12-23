@@ -18,6 +18,5 @@ let { class: className = "", onclick }: Props = $props();
   <Link to="/">Work</Link>
   <Link to="education">Education</Link>
   <Link to="skills">Skills</Link>
-  <Link to="interests">Interests</Link>
   <div></div>
 </nav>

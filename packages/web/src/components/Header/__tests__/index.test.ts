@@ -20,7 +20,6 @@ it("can open the navigation menu", async () => {
   );
 
   expect(screen.getAllByRole("link", { name: "Education" })).toHaveLength(2);
-  expect(screen.getAllByRole("link", { name: "Interests" })).toHaveLength(2);
   expect(screen.getAllByRole("link", { name: "Skills" })).toHaveLength(2);
 });
 

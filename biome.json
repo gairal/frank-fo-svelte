@@ -32,7 +32,6 @@
     "experimentalFullSupportEnabled": true,
     "formatter": { "enabled": true }
   },
-  "javascript": { "globals": ["google"] },
   "linter": {
     "domains": {
       "astro": "none",
