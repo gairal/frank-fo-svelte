@@ -10,7 +10,7 @@
     "typescript": "^7.1.2"
   },
   "license": "MIT",
-  "name": "frank-fo-svelte",
+  "name": "frank-monorepo",
   "private": true,
   "scripts": {
     "build": "bun --filter '*' build",
