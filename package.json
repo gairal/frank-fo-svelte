@@ -17,10 +17,11 @@
     "preview": "bun run build && vite preview",
     "test-cov": "bun run test --collectCoverage",
     "test": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit --runExternalCode"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/svelte": "^5.4.2",
@@ -40,9 +41,9 @@
     "tslib": "^2.9.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "vitest-fetch-mock": "^0.4.5",
-    "vite-plugin-pwa": "^2.0.0"
+    "vitest-fetch-mock": "^0.4.5"
   },
   "dependencies": {
     "@beyonk/gdpr-cookie-consent-banner": "^16.0.3",
