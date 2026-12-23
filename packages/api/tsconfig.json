@@ -9,7 +9,7 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "target": "ESNext",
-    "types": ["node", "vitest/globals"],
+    "types": ["bun", "vitest/globals"],
     "verbatimModuleSyntax": false
   },
   "exclude": ["./dist/**/*", "./node_modules", "./src/**/__tests__"],
