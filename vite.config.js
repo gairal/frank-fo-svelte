@@ -1,4 +1,4 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { svelteTesting } from "@testing-library/svelte/vite";
 import { defineConfig } from "vite";
@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     svelte({
       onwarn: (warning, handler) => {
-        if (warning.code === "css-unused-selector") {
+        if (warning.code === "css_unused_selector") {
           return;
         }
 
