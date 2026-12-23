@@ -4,7 +4,6 @@
     "minOccurrences": 3
   },
   "entry": ["packages/web/svelte.config.js"],
-  "ignoreBinaries": ["gcloud"],
   "ignorePatterns": [
     ".agents/**",
     ".github/scripts/**",

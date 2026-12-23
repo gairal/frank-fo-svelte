@@ -1,0 +1,81 @@
+name: cd-api
+env:
+  HUSKY: 0
+  PROJECT_ID: ${{ vars.GCP_PROJECT || 'com-gairal-frank-22' }}
+  REGION: ${{ vars.GCP_REGION || 'europe-west1' }}
+  SERVICE: api
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  push-image:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - id: rust-cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: cd-api
+
+      - name: Install musl-tools
+        if: steps.rust-cache.outputs.cache-hit != 'true'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+
+      - name: Build release binary
+        env:
+          CC_x86_64_unknown_linux_musl: musl-gcc
+        run: cargo build --release --target x86_64-unknown-linux-musl --bin frank-api
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+
+      - name: Docker login
+        run: echo "${{ steps.auth.outputs.access_token }}" | docker login -u oauth2accesstoken --password-stdin https://eu.gcr.io
+
+      - name: Build and push container
+        run: |
+          cp target/x86_64-unknown-linux-musl/release/frank-api crates/api/frank-api
+          docker build -t eu.gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE }}:${{ github.sha }} ./crates/api
+          docker push eu.gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE }}:${{ github.sha }}
+
+  deploy:
+    needs: push-image
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - id: deploy
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: ${{ env.SERVICE }}
+          image: eu.gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE }}:${{ github.sha }}
+          region: ${{ env.REGION }}
+          flags: "--allow-unauthenticated"
+          env_vars: |
+            GOOGLE_CLOUD_PROJECT=${{ env.PROJECT_ID }}
+            LOG_LEVEL=info
+
+      - name: Print deployed URL
+        run: echo "${{ steps.deploy.outputs.url }}"

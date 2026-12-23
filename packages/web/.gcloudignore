@@ -1,6 +1,0 @@
-# Ignore everything by default
-*
-
-# Allow prebuilt static bundle and App Engine config only
-!app.yaml
-!dist/**
