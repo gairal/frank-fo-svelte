@@ -132,12 +132,10 @@
       }
     },
     {
-      "includes": ["**/*.scss"],
+      "includes": ["**/*.scss", "src/cookie.css"],
       "linter": {
         "rules": {
-          "correctness": { "noUnknownFunction": "off" },
-          "style": { "noHexColors": "off" },
-          "suspicious": { "noUnknownAtRules": "off" }
+          "style": { "noHexColors": "off" }
         }
       }
     },

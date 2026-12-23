@@ -7,6 +7,8 @@
 </section>
 
 <style>
+@reference "tailwindcss";
+
 div {
   height: 200%;
 

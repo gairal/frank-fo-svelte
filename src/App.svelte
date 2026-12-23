@@ -9,9 +9,3 @@ import Main from "./components/Main.svelte";
 <Header />
 <Main />
 <CookieConsent />
-
-<style global lang="postcss">
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
-</style>

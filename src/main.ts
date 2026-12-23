@@ -3,6 +3,7 @@ import { mount } from "svelte";
 
 import App from "./App.svelte";
 import { isMapReady } from "./stores/appStore.ts";
+import "./app.css";
 import "./scss/global.scss";
 
 registerSW();
