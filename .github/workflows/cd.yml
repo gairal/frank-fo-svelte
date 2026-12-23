@@ -1,0 +1,38 @@
+name: cd
+env:
+  HUSKY: 0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  filter:
+    runs-on: ubuntu-slim
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            global: &global
+              - .github/workflows/cd.yml
+            web:
+              - packages/web/**
+              - packages/types/**
+              - package.json
+              - bun.lock
+              - tsconfig.options.json
+              - .github/workflows/cd-web.yml
+              - *global
+
+  deploy-web:
+    needs: filter
+    if: needs.filter.outputs.web == 'true'
+    uses: ./.github/workflows/cd-web.yml
+    secrets: inherit
