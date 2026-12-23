@@ -88,7 +88,15 @@
           },
           "performance": { "noNamespaceImport": "off" },
           "style": {
-            "noNonNullAssertion": "off"
+            "noNonNullAssertion": "off",
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["camelCase", "kebab-case", "PascalCase"],
+                "requireAscii": true,
+                "strictCase": true
+              }
+            }
           },
           "suspicious": {
             "useExpect": "off"
@@ -128,7 +136,16 @@
       "linter": {
         "rules": {
           "correctness": { "noUnknownFunction": "off" },
+          "style": { "noHexColors": "off" },
           "suspicious": { "noUnknownAtRules": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["test/fixtures/**"],
+      "linter": {
+        "rules": {
+          "complexity": { "noExcessiveLinesPerFunction": "off" }
         }
       }
     }

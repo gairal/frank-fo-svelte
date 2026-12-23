@@ -6,7 +6,7 @@ import { skillsFixtures } from "../../../../test/fixtures/skill.ts";
 import Skills from "../index.svelte";
 
 const fixture = skillsFixtures();
-const firstResult = fixture[0];
+const [firstResult] = fixture;
 
 const subject = () => render(Skills);
 

@@ -62,9 +62,8 @@ const handleClick = () => {
   >
     <img
       alt={name}
-      class="rounded bg-purple-200 p-1"
+      class="rounded bg-purple-200 p-1 h-[100px]"
       src="{BUCKET_URL}/img/{img}"
-      style="height: 100px;"
       width="100"
     >
     <div class="flex flex-col items-start flex-1">

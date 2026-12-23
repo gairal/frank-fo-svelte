@@ -36,9 +36,10 @@
     ></script>
     <script>
     "use strict";
-    window.dataLayer = window.dataLayer || [];
+    globalThis.dataLayer = globalThis.dataLayer || [];
     function gtag() {
-      window.dataLayer.push(arguments);
+      // biome-ignore lint/complexity/noArguments: gtag.js requires the Arguments object
+      globalThis.dataLayer.push(arguments);
     }
     // biome-ignore lint/style/useNamingConvention: gtag API
     gtag("consent", "default", { analytics_storage: "denied" });

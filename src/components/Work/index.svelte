@@ -9,13 +9,13 @@ import XpCard from "../XpCard.svelte";
 onMount(() => {
   title.set("Work");
 
-  if (!$works.length) {
+  if ($works.length === 0) {
     fetchData("works", works);
   }
 });
 </script>
 
-<section class={["p-2 sm:p-4 pb-0", { "h-full": !$works.length }]}>
+<section class={["p-2 sm:p-4 pb-0", { "h-full": $works.length === 0 }]}>
   {#each $works as {
     achievements,
     company,
@@ -41,7 +41,7 @@ onMount(() => {
             class="border border-l-2 rounded-r-sm border-transparent border-l-pink-300 hover:border-pink-300 p-1 mt-3"
           >
             {achievement.description}
-            {#if achievement.highlights?.length}
+            {#if (achievement.highlights?.length ?? 0) > 0}
               <ul class="pl-2">
                 {#each achievement.highlights as highlight}
                   <li

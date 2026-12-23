@@ -16,6 +16,5 @@ $effect(() => {
     async
     defer
     src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVZYWskW77D4KBnltvWzEShaaiTUx3SwA&callback=initMap"
-  >
-  </script>
+  ></script>
 </svelte:head>
