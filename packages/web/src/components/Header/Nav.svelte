@@ -2,14 +2,16 @@
 import { quintInOut as easing } from "svelte/easing";
 import { slide } from "svelte/transition";
 
+import { type AppRoute, ROUTES } from "../../routes.ts";
 import Link from "./Link.svelte";
 
 interface Props {
   class?: string;
   onclick?: () => void;
+  routes?: readonly AppRoute[];
 }
 
-let { class: className = "", onclick }: Props = $props();
+let { class: className = "", onclick, routes = ROUTES }: Props = $props();
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -19,8 +21,8 @@ let { class: className = "", onclick }: Props = $props();
   {onclick}
   transition:slide|global={{ duration: 300, easing }}
 >
-  <Link to="/">Work</Link>
-  <Link to="education">Education</Link>
-  <Link to="skills">Skills</Link>
+  {#each routes as route (route.to)}
+    <Link to={route.to}>{route.title}</Link>
+  {/each}
   <div></div>
 </nav>

@@ -2,25 +2,30 @@ import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { it, vi } from "vitest";
 
-import { fetchMock } from "../../test/fetch.ts";
 import App from "../App.svelte";
+import { createResumeData } from "../resumeData.ts";
 
-const subject = async () => {
+const subject = async (transport: (url: string) => Promise<Response>) => {
   const user = userEvent.setup();
+  const data = createResumeData({
+    baseUrl: "https://api.example/",
+    transport,
+  });
 
-  render(App);
+  render(App, { props: { data } });
 
   await screen.findByRole("link", { name: "frank g." });
 
   return user;
 };
 
-// avoid logging the network error below
-vi.spyOn(console, "error").mockReturnValue(undefined);
-
-it("displays default vue", async () => {
-  fetchMock.mockResponse(JSON.stringify([]));
-  await subject();
+it("displays default view and navigation links", async () => {
+  const transport = vi
+    .fn()
+    .mockImplementation(() =>
+      Promise.resolve(new Response(JSON.stringify([]), { status: 200 })),
+    );
+  await subject(transport);
 
   // header
   await screen.findByRole("link", { name: "Work" });
@@ -34,11 +39,16 @@ it("displays default vue", async () => {
   await screen.findByRole("heading", { name: "Work" });
 });
 
-it("routes requests", async () => {
-  fetchMock.mockRejectOnce(new Error("NETWORK ERROR"));
-  const user = await subject();
+it("routes requests and surfaces fetch errors", async () => {
+  const transport = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("NETWORK ERROR"))
+    .mockImplementation(() =>
+      Promise.resolve(new Response(JSON.stringify([]), { status: 200 })),
+    );
+  const user = await subject(transport);
 
-  await screen.findByRole("alert");
+  await screen.findByText("NETWORK ERROR");
 
   await user.click(await screen.findByRole("link", { name: "Education" }));
   await screen.findByRole("heading", { name: "Education" });

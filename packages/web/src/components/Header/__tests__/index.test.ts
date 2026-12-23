@@ -2,11 +2,11 @@ import { render, screen, waitFor } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 
-import Header from "../index.svelte";
+import RouterHost from "../../../../test/RouterHost.svelte";
 
 const subject = () => {
   const user = userEvent.setup();
-  render(Header);
+  render(RouterHost);
   return user;
 };
 

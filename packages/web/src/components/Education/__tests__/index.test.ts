@@ -1,30 +1,30 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch.ts";
 import { educationsFixture } from "../../../../test/fixtures/education.ts";
-import { educations } from "../../../stores/index.ts";
+import { createResumeData } from "../../../resumeData.ts";
 import Education from "../index.svelte";
 
 const fixture = educationsFixture();
 const [firstResult] = fixture;
 const extra = firstResult!.extra as string;
 
-const subject = () => {
+const subject = (data: ReturnType<typeof createResumeData>) => {
   const user = userEvent.setup();
-  render(Education);
+  render(Education, { props: { data } });
   return user;
 };
 
-beforeEach(() => {
-  educations.set([]);
-  fetchMock.resetMocks();
-});
-
-it("displays education cards", async () => {
-  fetchMock.mockOnce(JSON.stringify(fixture));
-  const user = subject();
+it("displays education cards and caches across remounts", async () => {
+  const transport = vi
+    .fn()
+    .mockResolvedValue(new Response(JSON.stringify(fixture), { status: 200 }));
+  const data = createResumeData({
+    baseUrl: "https://api.example/",
+    transport,
+  });
+  const user = subject(data);
 
   // loader is displayed until we get results
   await screen.findByRole("alert");
@@ -48,14 +48,23 @@ it("displays education cards", async () => {
 
   // card is opened
   await screen.findByText(extra);
+
+  // remount uses cached data without re-fetching
+  render(Education, { props: { data } });
+  expect(transport).toHaveBeenCalledTimes(1);
 });
 
-it("skips fetch when educations store is already populated", async () => {
-  educations.set(fixture);
-  subject();
+it("displays error message when loading educations fails", async () => {
+  const transport = vi
+    .fn()
+    .mockRejectedValue(new Error("educations unavailable"));
+  const data = createResumeData({
+    baseUrl: "https://api.example/",
+    transport,
+  });
+  subject(data);
 
-  await screen.findByText(
-    `${firstResult!.name} | ${firstResult!.shortDescription}`,
-  );
-  expect(fetchMock).not.toHaveBeenCalled();
+  expect(
+    (await screen.findByText("educations unavailable")).getAttribute("role"),
+  ).toBe("alert");
 });

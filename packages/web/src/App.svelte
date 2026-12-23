@@ -1,11 +1,16 @@
 <script lang="ts">
-import CookieConsent from "./components/CookieConsent.svelte";
-import Head from "./components/Head.svelte";
-import Header from "./components/Header/index.svelte";
-import Main from "./components/Main.svelte";
+import { Router } from "svelte-routing";
+
+import Shell from "./components/Shell.svelte";
+import { type ResumeData, resumeData } from "./resumeData.ts";
+
+interface Props {
+  data?: ResumeData;
+}
+
+let { data = resumeData }: Props = $props();
 </script>
 
-<Head />
-<Header />
-<Main />
-<CookieConsent />
+<Router>
+  <Shell {data} />
+</Router>
