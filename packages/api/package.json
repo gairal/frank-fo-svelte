@@ -22,7 +22,7 @@
     "firestore-vitest-mock": "^0.6.0",
     "supertest": "^7.0.0",
     "typescript": "^5.5.4",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "license": "MIT",
   "main": "dist/index.js",
