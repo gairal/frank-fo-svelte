@@ -1,8 +1,7 @@
-@import "fonts";
-@import "variables";
-@import "nav";
-@import "neon";
-@import "cookie";
+@use "fonts";
+@use "nav";
+@use "neon";
+@use "cookie";
 
 html,
 body {

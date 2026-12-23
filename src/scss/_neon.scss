@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 @mixin neon-border($width, $color) {
   box-shadow: 0 0 $width $color, 0 0 ($width * 2) $color,
     0 0 ($width * 6) $color, 0 0 ($width * 12) $color, inset 0 0 $width $color,
