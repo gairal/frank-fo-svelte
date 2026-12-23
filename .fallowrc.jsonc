@@ -5,7 +5,7 @@
   },
   "entry": ["packages/web/svelte.config.js"],
   "ignoreBinaries": ["gcloud"],
-  "ignorePatterns": [".agents/**"],
+  "ignorePatterns": [".agents/**", "packages/types/**"],
   "rules": {
     "boundary-violation": "off",
     "policy-violation": "off"

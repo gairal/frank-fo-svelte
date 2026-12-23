@@ -1,0 +1,5 @@
+{
+  "exclude": ["node_modules"],
+  "extends": "../../tsconfig.options.json",
+  "include": ["index.ts", "generated/**/*.ts"]
+}

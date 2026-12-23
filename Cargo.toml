@@ -1,0 +1,70 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/types",
+    "crates/api",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.lints.rust]
+rust_2018_idioms = { level = "warn", priority = -1 }
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unreachable_pub = "warn"
+unsafe_code = "forbid"
+unused_import_braces = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# restriction (curated)
+allow_attributes_without_reason = "warn"
+arithmetic_side_effects = "warn"
+as_conversions = "warn"
+clone_on_ref_ptr = "warn"
+dbg_macro = "warn"
+exit = "warn"
+expect_used = "warn"
+indexing_slicing = "warn"
+let_underscore_must_use = "warn"
+missing_asserts_for_indexing = "warn"
+panic = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+str_to_string = "warn"
+string_slice = "warn"
+todo = "warn"
+unimplemented = "warn"
+unwrap_in_result = "warn"
+unwrap_used = "warn"
+# deliberately off
+assert_is_empty = "allow"
+cargo_common_metadata = "allow"
+module_name_repetitions = "allow"
+multiple_crate_versions = "allow"
+suboptimal_flops = "allow"
+
+[workspace.dependencies]
+axum = "0.8.9"
+chrono = { version = "0.4.46", features = ["serde"] }
+dotenvy = "0.15.7"
+frank-types = { path = "crates/types" }
+gcp_auth = "0.13.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.23"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+ts-rs = { version = "12.0.1", features = ["chrono-impl", "no-serde-warnings"] }
+wiremock = "0.6.5"

@@ -35,7 +35,8 @@
     "test:api": "bun --filter @frank/api test",
     "test:cov": "bun --filter '*' --if-present test:cov",
     "test:web": "bun --filter @frank/web test",
-    "typecheck": "bun --filter '*' typecheck"
+    "typecheck": "bun --filter '*' typecheck",
+    "types:gen": "cargo test -p frank-types"
   },
   "type": "module",
   "workspaces": [

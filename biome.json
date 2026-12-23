@@ -23,7 +23,8 @@
       "!**/node_modules",
       "!**/.agents",
       "!skills-lock.json",
-      "!**/public"
+      "!**/public",
+      "!**/packages/types/generated"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space" },
