@@ -1,16 +1,6 @@
 # Ignore everything by default
 *
 
-# Allow files explicitly
-!dist/**
-!public/**
-!src/**
-__tests__
-
+# Allow prebuilt static bundle and App Engine config only
 !app.yaml
-!index.html
-!package.json
-!svelte.config.js
-!tsconfig.json
-!vite.config.js
-!bun.lock
+!dist/**
