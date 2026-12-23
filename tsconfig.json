@@ -11,17 +11,25 @@
     "checkJs": false,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
+    "moduleDetection": "force",
     "moduleResolution": "bundler",
     "noEmit": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "resolveJsonModule": false,
+    "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
     "types": ["google.maps", "gtag.js"],
     "useDefineForClassFields": true,
-    "verbatimModuleSyntax": false
+    "verbatimModuleSyntax": true
   },
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
-  "exclude": ["node_modules/*", "__sapper__/*", "public/*"],
+  "exclude": ["node_modules/*", "public/*"],
   "extends": "@tsconfig/svelte/tsconfig.json",
   "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"]
 }

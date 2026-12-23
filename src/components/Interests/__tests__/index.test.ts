@@ -19,5 +19,5 @@ beforeEach(() => {
 it("displays work cards", async () => {
   subject();
 
-  await screen.findByText(interests[0].label);
+  await screen.findByText(interests[0]!.label);
 });

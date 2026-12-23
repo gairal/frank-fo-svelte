@@ -8,7 +8,7 @@ import Work from "../index.svelte";
 
 const fixture = worksFixture();
 const [firstResult] = fixture;
-const achievement = firstResult.achievements[0].description;
+const achievement = firstResult!.achievements[0]!.description;
 
 const subject = () => {
   const user = userEvent.setup();
@@ -26,7 +26,7 @@ it("displays work cards", async () => {
   // loader is displayed until we get results
   await screen.findByRole("alert");
 
-  await screen.findByText(fixture[0].title);
+  await screen.findByText(fixture[0]!.title);
 
   // loader is not displayed anymore after receiving result
   expect(screen.queryByRole("alert")).toBeNull();
@@ -39,7 +39,7 @@ it("displays work cards", async () => {
   expect(cards).toHaveLength(fixture.length);
   expect(await screen.findAllByRole("img")).toHaveLength(fixture.length);
 
-  await user.click(cards[0]);
+  await user.click(cards[0]!);
 
   // card is opened
   await screen.findByText(achievement);
