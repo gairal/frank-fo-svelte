@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/svelte";
-import { beforeEach, test } from "vitest";
+import { beforeEach, it } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch";
-import { interestsFixture } from "../../../../test/fixtures/interest";
-import { travelsFixture } from "../../../../test/fixtures/travel";
+import { fetchMock } from "../../../../test/fetch.ts";
+import { interestsFixture } from "../../../../test/fixtures/interest.ts";
+import { travelsFixture } from "../../../../test/fixtures/travel.ts";
 import Interests from "../index.svelte";
 
 const interests = interestsFixture();
@@ -16,7 +16,7 @@ beforeEach(() => {
   fetchMock.mockOnce(JSON.stringify(travels));
 });
 
-test("displays work cards", async () => {
+it("displays work cards", async () => {
   subject();
 
   await screen.findByText(interests[0].label);

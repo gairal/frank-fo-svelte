@@ -3,8 +3,8 @@ import type { Snippet } from "svelte";
 import { Link } from "svelte-routing";
 
 interface Props {
-  to: string;
   children?: Snippet;
+  to: string;
 }
 
 let { to, children }: Props = $props();
@@ -16,4 +16,4 @@ const getProps = ({ isCurrent }: { isCurrent: boolean }) => ({
 });
 </script>
 
-<Link {to} {getProps}>{@render children?.()}</Link>
+<Link {getProps} {to}>{@render children?.()}</Link>

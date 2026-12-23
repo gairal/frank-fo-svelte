@@ -4,13 +4,14 @@ import type { Snippet } from "svelte";
 import { expoInOut as easing } from "svelte/easing";
 import { slide } from "svelte/transition";
 
-import { BUCKET_URL } from "../constants";
+import { BUCKET_URL } from "../constants.ts";
 import Card from "./Card.svelte";
 import H2 from "./H2.svelte";
 import FoldIcon from "./icons/FoldIcon.svelte";
 import UnfoldIcon from "./icons/UnfoldIcon.svelte";
 
 interface Props {
+  children?: Snippet;
   dateIn: string;
   dateOut?: string;
   headline: string;
@@ -18,7 +19,6 @@ interface Props {
   name: string;
   place: string;
   title: string;
-  children?: Snippet;
 }
 
 let {
@@ -61,12 +61,12 @@ const handleClick = () => {
     type="button"
   >
     <img
-      class="rounded bg-purple-200 p-1"
       alt={name}
+      class="rounded bg-purple-200 p-1"
       src="{BUCKET_URL}/img/{img}"
-      width="100"
       style="height: 100px;"
-    />
+      width="100"
+    >
     <div class="flex flex-col items-start flex-1">
       <div class="flex flex-col flex-1">
         <H2>{title}</H2>

@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch";
-import { worksFixture } from "../../../../test/fixtures/work";
+import { fetchMock } from "../../../../test/fetch.ts";
+import { worksFixture } from "../../../../test/fixtures/work.ts";
 import Work from "../index.svelte";
 
 const fixture = worksFixture();
@@ -20,7 +20,7 @@ beforeEach(() => {
   fetchMock.mockOnce(JSON.stringify(fixture));
 });
 
-test("displays work cards", async () => {
+it("displays work cards", async () => {
   const user = subject();
 
   // loader is displayed until we get results

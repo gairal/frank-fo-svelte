@@ -2,8 +2,8 @@
 import type { Snippet } from "svelte";
 
 interface Props {
-  class?: string;
   children?: Snippet;
+  class?: string;
 }
 
 let { class: className = "", children }: Props = $props();

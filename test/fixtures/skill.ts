@@ -1,4 +1,4 @@
-import type { SkillByCategory } from "../../src/types";
+import type { SkillByCategory } from "../../src/types.ts";
 
 export const skillsFixtures = (): SkillByCategory[] => [
   {

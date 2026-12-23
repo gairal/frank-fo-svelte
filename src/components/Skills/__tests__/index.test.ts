@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/svelte";
-import { expect, test } from "vitest";
+import { expect, it } from "vitest";
 
-import { fetchMock } from "../../../../test/fetch";
-import { skillsFixtures } from "../../../../test/fixtures/skill";
+import { fetchMock } from "../../../../test/fetch.ts";
+import { skillsFixtures } from "../../../../test/fixtures/skill.ts";
 import Skills from "../index.svelte";
 
 const fixture = skillsFixtures();
@@ -10,7 +10,7 @@ const firstResult = fixture[0];
 
 const subject = () => render(Skills);
 
-test("displays skills cards", async () => {
+it("displays skills cards", async () => {
   fetchMock.once(JSON.stringify(fixture));
   subject();
 

@@ -29,12 +29,16 @@
 .cookieConsent__Button {
   @apply p-3 rounded-xl bg-indigo-900 font-cursive text-white;
 
-  box-shadow: 5px 5px 10px #5d217b, -5px -5px 10px #7d2da7;
+  box-shadow:
+    5px 5px 10px #5d217b,
+    -5px -5px 10px #7d2da7;
 }
 
 .cookieConsent__Button:hover {
   background: linear-gradient(145deg, #622383, #752a9b);
-  box-shadow: 5px 5px 10px #5d217b, -5px -5px 10px #7d2da7;
+  box-shadow:
+    5px 5px 10px #5d217b,
+    -5px -5px 10px #7d2da7;
 }
 
 .cookieConsentOperations {
@@ -66,10 +70,10 @@
 
     &:after {
       @apply absolute block w-4 h-4 bg-purple-800 top-1/2 duration-200;
+      left: -62px;
 
       content: "";
       border-radius: 50%;
-      left: -62px;
       transform: translateY(-50%);
     }
   }

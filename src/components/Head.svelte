@@ -1,5 +1,5 @@
 <script lang="ts">
-import { title } from "../stores/appStore";
+import { title } from "../stores/appStore.ts";
 
 const pageTitle = $derived(
   $title ? `Frank Gairal \u2014 ${$title}` : "Frank Gairal",
@@ -13,8 +13,9 @@ $effect(() => {
 <svelte:head>
   <title>{pageTitle}</title>
   <script
-    defer
     async
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVZYWskW77D4KBnltvWzEShaaiTUx3SwA&callback=initMap">
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCVZYWskW77D4KBnltvWzEShaaiTUx3SwA&callback=initMap"
+  >
   </script>
 </svelte:head>

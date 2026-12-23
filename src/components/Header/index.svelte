@@ -1,7 +1,7 @@
 <script lang="ts">
-import { Router, link } from "svelte-routing";
+import { link, Router } from "svelte-routing";
 
-import { title } from "../../stores/appStore";
+import { title } from "../../stores/appStore.ts";
 import Menu from "./Menu.svelte";
 import More from "./More.svelte";
 import Nav from "./Nav.svelte";
@@ -21,7 +21,8 @@ const handleClick = () => {
       <a
         class="md:flex-1 text-2xl sm:text-3xl md:text-4xl text-purple-200 text-neon"
         href="/"
-        use:link>frank g.</a
+        use:link
+        >frank g.</a
       >
       <h1
         class="md:absolute md:inset-x-0 top-[4.6rem] md:top-[4.2rem] lg:top-[3.6rem] flex justify-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-cursive text-neon text-white z-10"
@@ -35,17 +36,17 @@ const handleClick = () => {
       </div>
     </div>
     {#if expanded}
-      <Nav onclick={handleClick} class="flex flex-col md:hidden space-y-4" />
+      <Nav class="flex flex-col md:hidden space-y-4" onclick={handleClick} />
     {/if}
   </header>
 </Router>
 
 <style>
-  a {
-    animation: flicker 1.5s infinite alternate;
-  }
+a {
+  animation: flicker 1.5s infinite alternate;
+}
 
-  h1 {
-    animation: pulsate 1.5s infinite alternate;
-  }
+h1 {
+  animation: pulsate 1.5s infinite alternate;
+}
 </style>

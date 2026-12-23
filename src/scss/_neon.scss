@@ -1,17 +1,27 @@
 @use "variables" as *;
 
 @mixin neon-border($width, $color) {
-  box-shadow: 0 0 $width $color, 0 0 ($width * 2) $color,
-    0 0 ($width * 6) $color, 0 0 ($width * 12) $color, inset 0 0 $width $color,
-    inset 0 0 ($width * 2) $color, inset 0 0 ($width * 6) $color,
+  box-shadow:
+    0 0 $width $color,
+    0 0 ($width * 2) $color,
+    0 0 ($width * 6) $color,
+    0 0 ($width * 12) $color,
+    inset 0 0 $width $color,
+    inset 0 0 ($width * 2) $color,
+    inset 0 0 ($width * 6) $color,
     inset 0 0 ($width * 12) $color;
 }
 
 @mixin neon-text($width, $color1, $color2: $color1) {
-  text-shadow: 0 0 $width $color1, 0 0 ($width * 2) $color1,
-    0 0 ($width * 3) $color1, 0 0 ($width * 6) $color2,
-    0 0 ($width * 12) $color2, 0 0 ($width * 13) $color2,
-    0 0 ($width * 15) $color2, 0 0 ($width * 22) $color2;
+  text-shadow:
+    0 0 $width $color1,
+    0 0 ($width * 2) $color1,
+    0 0 ($width * 3) $color1,
+    0 0 ($width * 6) $color2,
+    0 0 ($width * 12) $color2,
+    0 0 ($width * 13) $color2,
+    0 0 ($width * 15) $color2,
+    0 0 ($width * 22) $color2;
 }
 
 .border-neon {

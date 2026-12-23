@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 
-import { fetchData } from "../../fetch";
-import { skills, title } from "../../stores/index";
+import { fetchData } from "../../fetch.ts";
+import { skills, title } from "../../stores/index.ts";
 import Loader from "../Loader.svelte";
 import Skill from "./Skill.svelte";
 

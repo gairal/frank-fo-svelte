@@ -1,70 +1,137 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on",
+        "recommended": true,
+        "useSortedAttributes": "on",
+        "useSortedEnumMembers": "on",
+        "useSortedInterfaceMembers": "on",
+        "useSortedKeys": "on",
+        "useSortedProperties": "on",
+        "useSortedTypeFields": "on"
+      }
+    }
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
   "files": {
-    "ignore": ["dist", "node_modules"]
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!dist",
+      "!node_modules",
+      "!**/.agents",
+      "!skills-lock.json",
+      "!public"
+    ]
   },
-  "formatter": {
-    "indentStyle": "space"
+  "formatter": { "enabled": true, "indentStyle": "space" },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": { "enabled": true }
   },
-  "organizeImports": {
-    "enabled": true
-  },
+  "javascript": { "globals": ["google"] },
   "linter": {
-    "enabled": true,
+    "domains": {
+      "astro": "none",
+      "drizzle": "none",
+      "next": "none",
+      "playwright": "none",
+      "project": "all",
+      "qwik": "none",
+      "react": "none",
+      "reactNative": "none",
+      "solid": "none",
+      "svelte": "all",
+      "tailwind": "all",
+      "tanstackQuery": "none",
+      "test": "all",
+      "turborepo": "none",
+      "types": "all",
+      "vue": "none"
+    },
     "rules": {
-      "all": true,
+      "correctness": {
+        "noUndeclaredDependencies": "off",
+        "noUnresolvedImports": "off"
+      },
       "nursery": {
-        "all": true,
-        "useImportRestrictions": "off"
+        "preset": "all"
       },
       "performance": {
-        "noBarrelFile": "off",
-        "noReExportAll": "off"
+        "noBarrelFile": "off"
+      },
+      "preset": "all",
+      "security": {
+        "noSecrets": "off"
+      },
+      "style": {
+        "noMagicNumbers": "off",
+        "noTernary": "off",
+        "useExportsLast": "off",
+        "useNamingConvention": "error"
+      },
+      "suspicious": {
+        "noConsole": { "fix": "none", "level": "error" }
       }
     }
   },
   "overrides": [
     {
-      "include": ["**/*.svelte"],
+      "includes": ["**/*.test.*"],
       "linter": {
         "rules": {
-          "correctness": {
-            "noUndeclaredVariables": "off",
-            "noUnusedImports": "off",
-            "noUnusedVariables": "off",
-            "useImportExtensions": "off"
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off",
+            "useLiteralKeys": "off"
           },
+          "performance": { "noNamespaceImport": "off" },
           "style": {
-            "noRestrictedGlobals": "off",
-            "useConst": "off",
-            "useFilenamingConvention": "off",
-            "useExplicitLengthCheck": "off"
+            "noNonNullAssertion": "off"
           },
           "suspicious": {
-            "noGlobalAssign": "off"
+            "useExpect": "off"
           }
         }
       }
     },
     {
-      "include": ["lint-staged.config.js", "vite.config.js"],
+      "includes": ["**/*.svelte"],
       "linter": {
         "rules": {
           "style": {
-            "useFilenamingConvention": "off"
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["PascalCase", "kebab-case"],
+                "requireAscii": true,
+                "strictCase": true
+              }
+            }
           }
         }
       }
     },
     {
-      "include": ["**/*.test.ts"],
+      "includes": ["**/*.config.{js,cjs}", "vite.config.js"],
       "linter": {
         "rules": {
-          "style": {
-            "useFilenamingConvention": "off"
-          }
+          "complexity": { "useLiteralKeys": "off" },
+          "correctness": { "noNodejsModules": "off", "noProcessGlobal": "off" },
+          "style": { "noProcessEnv": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.scss"],
+      "linter": {
+        "rules": {
+          "correctness": { "noUnknownFunction": "off" },
+          "suspicious": { "noUnknownAtRules": "off" }
         }
       }
     }
-  ]
+  ],
+  "vcs": { "clientKind": "git", "enabled": true, "useIgnoreFile": true }
 }

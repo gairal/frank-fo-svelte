@@ -1,14 +1,14 @@
 <script lang="ts">
 import { onMount } from "svelte";
 
-import { travels } from "../stores/apiStore";
+import { travels } from "../stores/apiStore.ts";
 
 let container: HTMLDivElement;
 let map = $state<google.maps.Map>();
 onMount(() => {
   map = new window.google.maps.Map(container, {
     backgroundColor: "#5271ff",
-    center: { lat: 48.856149, lng: 2.3386383 },
+    center: { lat: 48.856_149, lng: 2.338_638_3 },
     clickableIcons: false,
     // biome-ignore lint/style/useNamingConvention: exception
     disableDefaultUI: true,
@@ -20,7 +20,7 @@ onMount(() => {
 
 const travel = (index = 0) => {
   const { place, coordinates } = $travels[index] ?? {};
-  if (!place || !map) {
+  if (!(place && map)) {
     return;
   }
 
@@ -29,6 +29,7 @@ const travel = (index = 0) => {
     lng: coordinates.longitude,
   });
 
+  // biome-ignore lint/correctness/noUnusedInstantiation: Marker attaches to map on construction
   new google.maps.Marker({
     animation: google.maps.Animation.DROP,
     map,
