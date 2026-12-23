@@ -41,7 +41,7 @@
     "typescript": "^5.5.4",
     "vite": "^6.3.3",
     "vitest": "^3.2.7",
-    "vitest-fetch-mock": "^0.4.0",
+    "vitest-fetch-mock": "^0.4.5",
     "vite-plugin-pwa": "^0.21.1"
   },
   "dependencies": {
