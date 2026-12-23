@@ -19,11 +19,11 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!dist",
-      "!node_modules",
+      "!**/dist",
+      "!**/node_modules",
       "!**/.agents",
       "!skills-lock.json",
-      "!public"
+      "!**/public"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space" },
@@ -132,7 +132,7 @@
       }
     },
     {
-      "includes": ["**/*.scss", "src/cookie.css"],
+      "includes": ["**/*.scss", "**/src/cookie.css"],
       "linter": {
         "rules": {
           "style": { "noHexColors": "off" }
@@ -140,7 +140,7 @@
       }
     },
     {
-      "includes": ["test/fixtures/**"],
+      "includes": ["**/test/fixtures/**"],
       "linter": {
         "rules": {
           "complexity": { "noExcessiveLinesPerFunction": "off" }

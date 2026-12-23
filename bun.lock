@@ -4,6 +4,19 @@
   "workspaces": {
     "": {
       "name": "frank-fo-svelte",
+      "devDependencies": {
+        "@biomejs/biome": "^2.6.12",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "fallow": "^3.59.1",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.1",
+        "typescript": "^7.1.2",
+      },
+    },
+    "packages/web": {
+      "name": "@frank/web",
+      "version": "5.0.0",
       "dependencies": {
         "@beyonk/gdpr-cookie-consent-banner": "^16.0.3",
         "date-fns": "^4.4.0",
@@ -11,9 +24,6 @@
         "svelte-routing": "^2.13.0",
       },
       "devDependencies": {
-        "@biomejs/biome": "^2.6.12",
-        "@commitlint/cli": "^21.3.0",
-        "@commitlint/config-conventional": "^21.3.0",
         "@sveltejs/ts-content-mapper": "^0.2.2",
         "@sveltejs/vite-plugin-svelte": "^7.4.0",
         "@tailwindcss/vite": "^4.3.5",
@@ -23,18 +33,15 @@
         "@tsconfig/svelte": "^5.0.9",
         "@types/google.maps": "^3.67.1",
         "@types/gtag.js": "^0.0.20",
-        "fallow": "^3.59.1",
-        "husky": "^9.1.7",
         "jsdom": "^31.3.0",
-        "lint-staged": "^17.7.1",
         "sass": "^2.3.0",
         "svelte-check": "^4.8.2",
         "tailwindcss": "^4.3.5",
-        "typescript": "^7.1.2",
         "vite": "^8.4.5",
         "vite-plugin-pwa": "^2.0.0",
         "vitest": "^5.1.2",
         "vitest-fetch-mock": "^0.4.5",
+        "workbox-window": "^7.4.1",
       },
     },
   },
@@ -304,6 +311,8 @@
     "@fallow-cli/win32-arm64-msvc": ["@fallow-cli/win32-arm64-msvc@3.59.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-BNqkmMZMs/Kvqex11rLG1z3nZHzYnf4fMUbazXder65eYjwnnfOKyIUhF1nEcXkiY1UMhoGUBM60J3SIDjIvfg=="],
 
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@3.59.1", "", { "os": "win32", "cpu": "x64" }, "sha512-F+ZPl1wdSDRx2kRnTi+0U0jwUHDihmeITSfmhQzczpqB8XD2K8iZhaMaLXm4B76MQyUmxsiBKv7nMwhjZhphVw=="],
+
+    "@frank/web": ["@frank/web@workspace:packages/web"],
 
     "@isaacs/cliui": ["@isaacs/cliui@9.0.0", "", {}, "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="],
 
