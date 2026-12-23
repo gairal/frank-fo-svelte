@@ -11,7 +11,7 @@
     "winston": "^3.14.2"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node22": "^22.0.0",
     "@types/koa": "^2.15.4",
     "@types/koa__cors": "^5.0.1",
     "@types/koa__router": "^12.0.5",
