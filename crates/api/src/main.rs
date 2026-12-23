@@ -1,6 +1,6 @@
 use std::net::SocketAddr;
 
-use frank_api::app::build_router;
+use frank_api::app::{build_router_with_origins, parse_allowed_origins};
 use frank_api::firestore::FirestoreService;
 use tracing_subscriber::EnvFilter;
 
@@ -20,8 +20,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .and_then(|value| value.parse().ok())
         .unwrap_or(8000);
 
+    let allowed_origins =
+        std::env::var("ALLOWED_ORIGINS").map_or_default(|raw| parse_allowed_origins(&raw));
     let firestore = FirestoreService::from_env().await?;
-    let router = build_router(firestore);
+    let router = build_router_with_origins(firestore, allowed_origins);
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     let listener = tokio::net::TcpListener::bind(addr).await?;
 

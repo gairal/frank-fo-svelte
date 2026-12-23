@@ -74,6 +74,7 @@ jobs:
           region: ${{ env.REGION }}
           flags: "--allow-unauthenticated"
           env_vars: |
+            ALLOWED_ORIGINS=${{ vars.ALLOWED_ORIGINS }}
             GOOGLE_CLOUD_PROJECT=${{ env.PROJECT_ID }}
             LOG_LEVEL=info
 
