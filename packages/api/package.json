@@ -18,7 +18,7 @@
     "@types/koa-logger": "^3.1.5",
     "@types/node": "^22.20.8",
     "@types/supertest": "^6.0.3",
-    "@vitest/coverage-v8": "^3.0.2",
+    "@vitest/coverage-v8": "^3.2.7",
     "firestore-vitest-mock": "^0.6.0",
     "supertest": "^7.0.0",
     "typescript": "^5.5.4",
