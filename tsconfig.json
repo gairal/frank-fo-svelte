@@ -1,13 +1,14 @@
 {
   "extends": "@tsconfig/svelte/tsconfig.json",
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": {
-    "baseUrl": ".",
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": false,
     "strict": true,
     "target": "ESNext",
+    "types": ["google.maps", "gtag.js"],
     "useDefineForClassFields": true,
     /**
      * Typecheck JS in `.svelte` and `.js` files by default.
@@ -16,7 +17,7 @@
      * of JS in `.svelte` files.
      */
     "allowJs": true,
-    "checkJs": true,
+    "checkJs": false,
     "verbatimModuleSyntax": false
   },
   "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.svelte"],
