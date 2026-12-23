@@ -1,4 +1,4 @@
-# [frank.gairal.rocks](https://frank.gairal.rocks) Svelte App ![workflow](https://github.com/gairal/frank-fo-svelte/actions/workflows/ci.yml/badge.svg)
+# [frank.gairal.rocks](https://frank.gairal.rocks) Monorepo ![workflow](https://github.com/gairal/frank-monorepo/actions/workflows/ci.yml/badge.svg)
 
 > A PWA built with [TypeScript](https://www.typescriptlang.org/), [Svelte](https://svelte.dev/), [Vite](https://vitejs.dev/), [Vitest](https://vitest.dev), [bun](https://bun.sh/), [biome](https://biomejs.dev/) and ❤️
 
@@ -11,10 +11,10 @@
 
 ```bash
 # clone the repo
-git clone git@github.com:gairal/frank-fo-svelte.git
+git clone git@github.com:gairal/frank-monorepo.git
 
 # enter the repo directory
-cd frank-fo-svelte
+cd frank-monorepo
 
 # install the dependencies
 bun i
