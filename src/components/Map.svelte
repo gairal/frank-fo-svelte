@@ -22,10 +22,11 @@ onMount(() => {
 });
 
 const travel = (index = 0) => {
-  const { place, coordinates } = $travels[index] ?? {};
-  if (!(place && map)) {
+  const current = $travels[index];
+  if (!(current && map)) {
     return;
   }
+  const { place, coordinates } = current;
 
   const position = new google.maps.LatLng({
     lat: coordinates.latitude,

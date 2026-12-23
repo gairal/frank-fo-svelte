@@ -8,7 +8,7 @@ import Education from "../index.svelte";
 
 const fixture = educationsFixture();
 const [firstResult] = fixture;
-const extra = firstResult.extra as string;
+const extra = firstResult!.extra as string;
 
 const subject = () => {
   const user = userEvent.setup();
@@ -24,7 +24,7 @@ it("displays education cards", async () => {
   await screen.findByRole("alert");
 
   await screen.findByText(
-    `${firstResult.name} | ${firstResult.shortDescription}`,
+    `${firstResult!.name} | ${firstResult!.shortDescription}`,
   );
 
   // loader is not displayed anymore after receiving result
@@ -38,7 +38,7 @@ it("displays education cards", async () => {
   expect(cards).toHaveLength(fixture.length);
   expect(await screen.findAllByRole("img")).toHaveLength(fixture.length);
 
-  await user.click(cards[0]);
+  await user.click(cards[0]!);
 
   // card is opened
   await screen.findByText(extra);

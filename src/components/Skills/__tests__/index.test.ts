@@ -18,8 +18,8 @@ it("displays skills cards", async () => {
   await screen.findByRole("alert");
 
   expect(await screen.findAllByRole("heading")).toHaveLength(fixture.length);
-  await screen.findByText(firstResult.label);
-  await screen.findByText(firstResult.skills[0].label);
+  await screen.findByText(firstResult!.label);
+  await screen.findByText(firstResult!.skills[0]!.label);
 
   // loader is not displayed anymore after receiving result
   expect(screen.queryByRole("alert")).toBeNull();
