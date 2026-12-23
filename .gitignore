@@ -1,6 +1,7 @@
 /coverage/
 /dev-dist/
 /dist/
+/.fallow/
 /node_modules/
 /public/build/
 
