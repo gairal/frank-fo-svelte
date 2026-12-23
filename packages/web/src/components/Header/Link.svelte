@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
-import { Link } from "svelte-routing";
+
+import { handleRouteClick, router } from "../../router.svelte.ts";
 
 interface Props {
   children?: Snippet;
@@ -9,11 +10,16 @@ interface Props {
 
 let { to, children }: Props = $props();
 
-const getProps = ({ isCurrent }: { isCurrent: boolean }) => ({
-  class: `flex justify-center items-center p-3 rounded-xl bg-indigo-900 nav-link${
-    isCurrent ? " nav-link--active" : ""
-  }`,
-});
+const isCurrent = $derived(router.pathname === to);
 </script>
 
-<Link {getProps} {to}>{@render children?.()}</Link>
+<a
+  aria-current={isCurrent ? "page" : undefined}
+  class={[
+    "flex justify-center items-center p-3 rounded-xl bg-indigo-900 nav-link",
+    isCurrent && "nav-link--active",
+  ]}
+  href={to}
+  onclick={(event) => handleRouteClick(event, to)}
+  >{@render children?.()}</a
+>

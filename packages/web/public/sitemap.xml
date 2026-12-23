@@ -3,19 +3,19 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0">
     <url>
-        <loc>https://frank.gairal.rocks/</loc>
+        <loc>https://frank.gairal.com/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <mobile:mobile/>
     </url>
     <url>
-        <loc>https://frank.gairal.rocks/education</loc>
+        <loc>https://frank.gairal.com/education</loc>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
         <mobile:mobile/>
     </url>
     <url>
-        <loc>https://frank.gairal.rocks/skills</loc>
+        <loc>https://frank.gairal.com/skills</loc>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
         <mobile:mobile/>

@@ -3,8 +3,7 @@
   "dependencies": {
     "@beyonk/gdpr-cookie-consent-banner": "^16.0.3",
     "date-fns": "^4.4.0",
-    "svelte": "^5.63.0",
-    "svelte-routing": "^2.13.0"
+    "svelte": "^5.63.0"
   },
   "devDependencies": {
     "@frank/types": "workspace:*",
@@ -38,5 +37,5 @@
     "typecheck": "tsc --noEmit --runExternalCode"
   },
   "type": "module",
-  "version": "5.0.0"
+  "version": "6.0.0"
 }

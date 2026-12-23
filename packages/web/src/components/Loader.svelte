@@ -1,10 +1,8 @@
 <div aria-busy="true" class="h-full flex items-center" role="alert">
-  <div class="loader">Loading...</div>
+  <div class="loader relative text-pink-500 text-xs">Loading...</div>
 </div>
 
 <style>
-@reference "tailwindcss";
-
 @keyframes loading {
   0%,
   80%,
@@ -21,14 +19,13 @@
 .loader,
 .loader:before,
 .loader:after {
-  @apply bg-pink-500;
   width: 1em;
   height: 4em;
+  background-color: var(--color-pink-500);
   animation: loading 1s infinite ease-in-out;
 }
 
 .loader {
-  @apply relative text-pink-500 text-xs;
   margin: 88px auto;
   text-indent: -9999em;
   transform: translateZ(0);
@@ -37,7 +34,8 @@
 
 .loader:before,
 .loader:after {
-  @apply absolute top-0;
+  position: absolute;
+  top: 0;
   content: "";
 }
 

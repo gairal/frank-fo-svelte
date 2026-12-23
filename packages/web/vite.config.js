@@ -5,8 +5,13 @@ import { svelteTesting } from "@testing-library/svelte/vite";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+import pkg from "./package.json" with { type: "json" };
+
 // biome-ignore lint/style/noDefaultExport: exception
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_APP_VERSION": JSON.stringify(pkg.version),
+  },
   plugins: [
     tailwindcss(),
     svelte({
@@ -58,10 +63,10 @@ export default defineConfig({
         // biome-ignore lint/style/useNamingConvention: exception
         short_name: "frank g.",
         // biome-ignore lint/style/useNamingConvention: exception
-        start_url: "https://frank.gairal.rocks/",
+        start_url: "https://frank.gairal.com/",
         // biome-ignore lint/style/useNamingConvention: exception
         theme_color: "#581c87",
-        version: "5.0.0",
+        version: pkg.version,
       },
     }),
   ],

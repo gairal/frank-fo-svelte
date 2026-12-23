@@ -1,5 +1,5 @@
 <script lang="ts">
-import { link } from "svelte-routing";
+import { handleRouteClick } from "../../router.svelte.ts";
 
 import { type AppRoute, ROUTES } from "../../routes.ts";
 import Menu from "./Menu.svelte";
@@ -27,7 +27,7 @@ const handleClick = () => {
     <a
       class="md:flex-1 text-2xl sm:text-3xl md:text-4xl text-purple-200 text-neon"
       href="/"
-      use:link
+      onclick={(event) => handleRouteClick(event, "/")}
       >frank g.</a
     >
     <h1
