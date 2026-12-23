@@ -34,7 +34,6 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "deploy": "bun run build && gcloud app deploy --project com-gairal-frank-22",
     "dev": "vite",
-    "gcp-build": "bun run build",
     "preview": "bun run build && vite preview",
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
