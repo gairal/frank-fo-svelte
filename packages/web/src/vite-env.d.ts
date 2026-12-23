@@ -3,3 +3,11 @@
 /// <reference types="vite-plugin-pwa/client" />
 
 declare module "@beyonk/gdpr-cookie-consent-banner";
+
+interface ImportMetaEnv {
+  readonly VITE_API_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

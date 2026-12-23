@@ -21,7 +21,6 @@
     "build:web": "bun --filter @frank/web build",
     "check": "bun --filter '*' --if-present check",
     "check:web": "bun --filter @frank/web check",
-    "deploy:web": "bun --filter @frank/web deploy",
     "dev": "bun --filter '*' --if-present dev",
     "dev:api": "cargo run -p frank-api",
     "dev:web": "bun --filter @frank/web dev",

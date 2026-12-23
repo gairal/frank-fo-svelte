@@ -13,6 +13,7 @@ jobs:
   filter:
     runs-on: ubuntu-slim
     outputs:
+      api: ${{ steps.filter.outputs.api }}
       web: ${{ steps.filter.outputs.web }}
     steps:
       - uses: actions/checkout@v7
@@ -22,6 +23,13 @@ jobs:
           filters: |
             global: &global
               - .github/workflows/cd.yml
+            api:
+              - crates/api/**
+              - crates/types/**
+              - Cargo.toml
+              - Cargo.lock
+              - .github/workflows/cd-api.yml
+              - *global
             web:
               - packages/web/**
               - packages/types/**
@@ -30,6 +38,12 @@ jobs:
               - tsconfig.options.json
               - .github/workflows/cd-web.yml
               - *global
+
+  deploy-api:
+    needs: filter
+    if: needs.filter.outputs.api == 'true'
+    uses: ./.github/workflows/cd-api.yml
+    secrets: inherit
 
   deploy-web:
     needs: filter
