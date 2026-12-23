@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 
 import { fetchMock } from "../../../../test/fetch.ts";
 import { educationsFixture } from "../../../../test/fixtures/education.ts";
+import { educations } from "../../../stores/index.ts";
 import Education from "../index.svelte";
 
 const fixture = educationsFixture();
@@ -16,8 +17,13 @@ const subject = () => {
   return user;
 };
 
+beforeEach(() => {
+  educations.set([]);
+  fetchMock.resetMocks();
+});
+
 it("displays education cards", async () => {
-  fetchMock.once(JSON.stringify(fixture));
+  fetchMock.mockOnce(JSON.stringify(fixture));
   const user = subject();
 
   // loader is displayed until we get results
@@ -42,4 +48,14 @@ it("displays education cards", async () => {
 
   // card is opened
   await screen.findByText(extra);
+});
+
+it("skips fetch when educations store is already populated", async () => {
+  educations.set(fixture);
+  subject();
+
+  await screen.findByText(
+    `${firstResult!.name} | ${firstResult!.shortDescription}`,
+  );
+  expect(fetchMock).not.toHaveBeenCalled();
 });

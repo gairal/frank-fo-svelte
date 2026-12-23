@@ -79,26 +79,12 @@ impl FirestoreService {
     /// # Errors
     /// Returns [`ApiError::Auth`] if GCP ADC or project ID resolution fails.
     pub async fn from_env() -> Result<Self, ApiError> {
-        let env_project = std::env::var("GOOGLE_CLOUD_PROJECT")
-            .ok()
-            .or_else(|| std::env::var("GCP_PROJECT").ok())
-            .filter(|s| !s.is_empty());
-
-        if let Ok(host) = std::env::var("FIRESTORE_EMULATOR_HOST")
-            && !host.is_empty()
-        {
-            let base_url = if host.starts_with("http://") || host.starts_with("https://") {
-                format!("{}/v1", host.trim_end_matches('/'))
-            } else {
-                format!("http://{}/v1", host.trim_end_matches('/'))
-            };
-            return Ok(Self {
-                http: Client::new(),
-                base_url,
-                project_id: env_project.unwrap_or_else(|| "demo-project".to_owned()),
-                auth: FirestoreAuth::Emulator,
-            });
+        let get_var = |key: &str| std::env::var(key).ok();
+        if let Some(service) = Self::emulator_from_lookup(get_var) {
+            return Ok(service);
         }
+
+        let env_project = resolve_env_project(get_var);
 
         let provider = gcp_auth::provider()
             .await
@@ -118,6 +104,24 @@ impl FirestoreService {
             base_url: DEFAULT_BASE_URL.to_owned(),
             project_id,
             auth: FirestoreAuth::Gcp(provider),
+        })
+    }
+
+    fn emulator_from_lookup(get_var: impl Fn(&str) -> Option<String>) -> Option<Self> {
+        let host = get_var("FIRESTORE_EMULATOR_HOST").filter(|s| !s.is_empty())?;
+        let trimmed = host.trim_end_matches('/');
+        let base_url = if trimmed.starts_with("http://") || trimmed.starts_with("https://") {
+            format!("{trimmed}/v1")
+        } else {
+            format!("http://{trimmed}/v1")
+        };
+        let project_id = resolve_env_project(get_var).unwrap_or_else(|| "demo-project".to_owned());
+
+        Some(Self {
+            http: Client::new(),
+            base_url,
+            project_id,
+            auth: FirestoreAuth::Emulator,
         })
     }
 
@@ -228,6 +232,12 @@ impl FirestoreService {
             .filter_map(|entry| entry.document.and_then(|doc| doc.fields))
             .collect())
     }
+}
+
+fn resolve_env_project(get_var: impl Fn(&str) -> Option<String>) -> Option<String> {
+    get_var("GOOGLE_CLOUD_PROJECT")
+        .filter(|s| !s.is_empty())
+        .or_else(|| get_var("GCP_PROJECT").filter(|s| !s.is_empty()))
 }
 
 fn required_string(
@@ -371,4 +381,187 @@ fn decode_work(mut fields: BTreeMap<String, FirestoreValue>) -> Result<Work, Api
         title: required_string(&fields, "title")?,
         website: required_string(&fields, "website")?,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn lookup_from<'a>(pairs: &'a [(&'a str, &'a str)]) -> impl Fn(&str) -> Option<String> + 'a {
+        move |key| {
+            pairs
+                .iter()
+                .find(|(k, _)| *k == key)
+                .map(|(_, v)| (*v).to_owned())
+        }
+    }
+
+    fn string_value(value: &str) -> FirestoreValue {
+        FirestoreValue {
+            string: Some(value.to_owned()),
+            integer: None,
+            double: None,
+            timestamp: None,
+            geo_point: None,
+            array: None,
+            map: None,
+        }
+    }
+
+    fn integer_value(value: &str) -> FirestoreValue {
+        FirestoreValue {
+            string: None,
+            integer: Some(value.to_owned()),
+            double: None,
+            timestamp: None,
+            geo_point: None,
+            array: None,
+            map: None,
+        }
+    }
+
+    fn timestamp_value(value: DateTime<Utc>) -> FirestoreValue {
+        FirestoreValue {
+            string: None,
+            integer: None,
+            double: None,
+            timestamp: Some(value),
+            geo_point: None,
+            array: None,
+            map: None,
+        }
+    }
+
+    fn array_value(values: Vec<FirestoreValue>) -> FirestoreValue {
+        FirestoreValue {
+            string: None,
+            integer: None,
+            double: None,
+            timestamp: None,
+            geo_point: None,
+            array: Some(ArrayValue {
+                values: Some(values),
+            }),
+            map: None,
+        }
+    }
+
+    #[test]
+    fn emulator_from_lookup_handles_bare_host_and_default_project() {
+        let svc = FirestoreService::emulator_from_lookup(lookup_from(&[(
+            "FIRESTORE_EMULATOR_HOST",
+            "localhost:8080",
+        )]))
+        .expect("emulator service");
+        assert_eq!(svc.base_url, "http://localhost:8080/v1");
+        assert_eq!(svc.project_id, "demo-project");
+        assert!(matches!(svc.auth, FirestoreAuth::Emulator));
+    }
+
+    #[test]
+    fn emulator_from_lookup_handles_http_scheme_and_google_cloud_project() {
+        let svc = FirestoreService::emulator_from_lookup(lookup_from(&[
+            ("FIRESTORE_EMULATOR_HOST", "http://127.0.0.1:8080/"),
+            ("GOOGLE_CLOUD_PROJECT", "my-project"),
+        ]))
+        .expect("emulator service");
+        assert_eq!(svc.base_url, "http://127.0.0.1:8080/v1");
+        assert_eq!(svc.project_id, "my-project");
+    }
+
+    #[test]
+    fn emulator_from_lookup_handles_https_scheme_and_gcp_project() {
+        let svc = FirestoreService::emulator_from_lookup(lookup_from(&[
+            ("FIRESTORE_EMULATOR_HOST", "https://emulator.local/"),
+            ("GCP_PROJECT", "fallback-project"),
+        ]))
+        .expect("emulator service");
+        assert_eq!(svc.base_url, "https://emulator.local/v1");
+        assert_eq!(svc.project_id, "fallback-project");
+    }
+
+    #[test]
+    fn emulator_from_lookup_returns_none_when_unset_or_empty() {
+        assert!(FirestoreService::emulator_from_lookup(lookup_from(&[])).is_none());
+        assert!(
+            FirestoreService::emulator_from_lookup(lookup_from(&[("FIRESTORE_EMULATOR_HOST", "")]))
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn decode_education_rejects_missing_required_fields() {
+        let err = decode_education(&BTreeMap::new()).unwrap_err();
+        assert!(err.to_string().contains("missing timestamp field 'dateIn'"));
+
+        let mut fields = BTreeMap::new();
+        fields.insert("dateIn".to_owned(), timestamp_value(Utc::now()));
+        fields.insert("dateOut".to_owned(), timestamp_value(Utc::now()));
+        let err = decode_education(&fields).unwrap_err();
+        assert!(err.to_string().contains("missing string field 'diploma'"));
+    }
+
+    #[test]
+    fn decode_interest_rejects_missing_label() {
+        let err = decode_interest(&BTreeMap::new()).unwrap_err();
+        assert!(err.to_string().contains("missing string field 'label'"));
+    }
+
+    #[test]
+    fn decode_skill_category_defaults_missing_skills_and_rejects_non_map() {
+        let mut fields = BTreeMap::new();
+        fields.insert("label".to_owned(), string_value("Empty"));
+        let category = decode_skill_category(fields).expect("empty skill category");
+        assert_eq!(category.label, "Empty");
+        assert!(category.skills.is_empty());
+
+        let mut bad = BTreeMap::new();
+        bad.insert("label".to_owned(), string_value("Bad"));
+        bad.insert("skills".to_owned(), array_value(vec![string_value("nope")]));
+        let err = decode_skill_category(bad).unwrap_err();
+        assert!(err.to_string().contains("expected map value for skill"));
+    }
+
+    #[test]
+    fn decode_travel_rejects_missing_coordinates() {
+        let mut fields = BTreeMap::new();
+        fields.insert("place".to_owned(), string_value("Paris"));
+        let err = decode_travel(&fields).unwrap_err();
+        assert!(
+            err.to_string()
+                .contains("missing geoPoint field 'coordinates'")
+        );
+    }
+
+    #[test]
+    fn decode_work_defaults_missing_achievements_and_rejects_non_map() {
+        let mut fields = BTreeMap::new();
+        fields.insert("company".to_owned(), string_value("Acme"));
+        fields.insert("dateIn".to_owned(), timestamp_value(Utc::now()));
+        fields.insert("description".to_owned(), string_value("Desc"));
+        fields.insert("image".to_owned(), string_value("img.png"));
+        fields.insert("place".to_owned(), string_value("Paris"));
+        fields.insert("title".to_owned(), string_value("Engineer"));
+        fields.insert("website".to_owned(), string_value("https://acme.example"));
+        let work = decode_work(fields).expect("work without achievements");
+        assert!(work.achievements.is_empty());
+
+        let mut bad = BTreeMap::new();
+        bad.insert(
+            "achievements".to_owned(),
+            array_value(vec![string_value("nope")]),
+        );
+        let err = decode_work(bad).unwrap_err();
+        assert!(
+            err.to_string()
+                .contains("expected map value for achievement")
+        );
+    }
+
+    #[test]
+    fn optional_number_returns_none_for_unparseable_integer() {
+        let mut fields = BTreeMap::new();
+        fields.insert("level".to_owned(), integer_value("not-a-number"));
+        assert_eq!(optional_number(&fields, "level"), None);
+    }
 }

@@ -79,6 +79,15 @@ async fn get_interests_returns_entries() {
                         "order": { "integerValue": "1" }
                     }
                 }
+            },
+            {
+                "document": {
+                    "fields": {
+                        "description": { "stringValue": "Systems" },
+                        "label": { "stringValue": "Linux" },
+                        "order": { "integerValue": "2" }
+                    }
+                }
             }
         ])),
     )
@@ -98,6 +107,10 @@ async fn get_interests_returns_entries() {
     let body: Value =
         serde_json::from_slice(&to_bytes(res.into_body(), usize::MAX).await.unwrap()).unwrap();
     assert_eq!(body[0], json!({ "label": "Rust" }));
+    assert_eq!(
+        body[1],
+        json!({ "label": "Linux", "description": "Systems" })
+    );
 }
 
 #[tokio::test]
@@ -243,6 +256,33 @@ async fn get_works_returns_entries() {
                         "website": { "stringValue": "https://acme.example" }
                     }
                 }
+            },
+            {
+                "document": {
+                    "fields": {
+                        "achievements": {
+                            "arrayValue": {
+                                "values": [
+                                    {
+                                        "mapValue": {
+                                            "fields": {
+                                                "description": { "stringValue": "Shipped v1" }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "company": { "stringValue": "Beta" },
+                        "dateIn": { "timestampValue": "2018-01-01T00:00:00Z" },
+                        "dateOut": { "timestampValue": "2019-12-31T00:00:00Z" },
+                        "description": { "stringValue": "Past role" },
+                        "image": { "stringValue": "beta.png" },
+                        "place": { "stringValue": "Lyon" },
+                        "title": { "stringValue": "Developer" },
+                        "website": { "stringValue": "https://beta.example" }
+                    }
+                }
             }
         ])),
     )
@@ -264,6 +304,8 @@ async fn get_works_returns_entries() {
     assert_eq!(body[0]["company"], "Acme");
     assert_eq!(body[0]["achievements"][0]["highlights"][0], "Fast");
     assert!(body[0].get("dateOut").is_none());
+    assert_eq!(body[1]["dateOut"], "2019-12-31T00:00:00Z");
+    assert!(body[1]["achievements"][0].get("highlights").is_none());
 }
 
 #[tokio::test]
@@ -312,6 +354,102 @@ async fn returns_500_on_firestore_error() {
 }
 
 #[tokio::test]
+async fn returns_empty_array_for_run_query_without_documents() {
+    let server = MockServer::start().await;
+    mock_query(
+        &server,
+        ResponseTemplate::new(200).set_body_json(json!([
+            { "readTime": "2024-01-01T00:00:00Z" }
+        ])),
+    )
+    .await;
+
+    let res = test_app(&server)
+        .oneshot(
+            Request::builder()
+                .uri("/interests")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+
+    assert_eq!(res.status(), StatusCode::OK);
+    let body: Value =
+        serde_json::from_slice(&to_bytes(res.into_body(), usize::MAX).await.unwrap()).unwrap();
+    assert_eq!(body, json!([]));
+}
+
+#[tokio::test]
+async fn returns_500_on_malformed_firestore_document() {
+    let server = MockServer::start().await;
+    mock_query(
+        &server,
+        ResponseTemplate::new(200).set_body_json(json!([
+            {
+                "document": {
+                    "fields": {
+                        "dateIn": { "timestampValue": "2010-09-01T00:00:00Z" },
+                        "dateOut": { "timestampValue": "2013-06-30T00:00:00Z" },
+                        "diploma": { "stringValue": "MSc" },
+                        "image": { "stringValue": "school.png" }
+                    }
+                }
+            }
+        ])),
+    )
+    .await;
+
+    let res = test_app(&server)
+        .oneshot(
+            Request::builder()
+                .uri("/educations")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+
+    assert_eq!(res.status(), StatusCode::INTERNAL_SERVER_ERROR);
+    let body: Value =
+        serde_json::from_slice(&to_bytes(res.into_body(), usize::MAX).await.unwrap()).unwrap();
+    assert!(
+        body["message"]
+            .as_str()
+            .is_some_and(|msg| msg.contains("missing string field 'name'"))
+    );
+}
+
+#[tokio::test]
+async fn returns_500_on_invalid_firestore_json() {
+    let server = MockServer::start().await;
+    mock_query(
+        &server,
+        ResponseTemplate::new(200).set_body_string("not json"),
+    )
+    .await;
+
+    let res = test_app(&server)
+        .oneshot(
+            Request::builder()
+                .uri("/educations")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+
+    assert_eq!(res.status(), StatusCode::INTERNAL_SERVER_ERROR);
+    let body: Value =
+        serde_json::from_slice(&to_bytes(res.into_body(), usize::MAX).await.unwrap()).unwrap();
+    assert!(
+        body["message"]
+            .as_str()
+            .is_some_and(|msg| msg.contains("firestore request failed"))
+    );
+}
+
+#[tokio::test]
 async fn cors_allows_gairal_and_localhost_origins() {
     let server = MockServer::start().await;
     mock_query(&server, ResponseTemplate::new(200).set_body_json(json!([]))).await;
@@ -332,6 +470,24 @@ async fn cors_allows_gairal_and_localhost_origins() {
             .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
             .and_then(|v| v.to_str().ok()),
         Some("https://frank.gairal.com")
+    );
+
+    let localhost = test_app(&server)
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .header(header::ORIGIN, "http://localhost:3000")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        localhost
+            .headers()
+            .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
+            .and_then(|v| v.to_str().ok()),
+        Some("http://localhost:3000")
     );
 
     let denied = test_app(&server)
