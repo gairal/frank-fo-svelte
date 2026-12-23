@@ -31,11 +31,6 @@
     "vitest-fetch-mock": "^0.4.5"
   },
   "license": "MIT",
-  "lint-staged": {
-    "*.{js,cjs,json,ts,svelte,css,css,md}": [
-      "bun lint --fix"
-    ]
-  },
   "main": "dist/index.html",
   "name": "frank-fo-svelte",
   "private": true,
@@ -47,6 +42,7 @@
     "fallow": "fallow",
     "gcp-build": "bun run build",
     "lint": "biome check",
+    "lint:fix": "biome check --write --unsafe",
     "prepare": "husky",
     "preview": "bun run build && vite preview",
     "test": "vitest",
