@@ -8,7 +8,7 @@ import "./scss/global.scss";
 registerSW();
 
 // @ts-expect-error adding initMap onto the window
-window.initMap = () => isMapReady.set(true);
+globalThis.initMap = () => isMapReady.set(true);
 
 // biome-ignore lint/style/noDefaultExport: exception
 export default mount(App, { target: document.body });

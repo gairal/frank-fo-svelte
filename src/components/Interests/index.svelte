@@ -9,7 +9,7 @@ import MapComponent from "../Map.svelte";
 onMount(() => {
   title.set("Interests");
 
-  if (!$travels.length) {
+  if ($travels.length === 0) {
     Promise.all([
       fetchData("interests", interests),
       fetchData("travels", travels),
@@ -23,7 +23,7 @@ onMount(() => {
     <MapComponent />
   {/if}
   <div class="flex-1 p-4 flex justify-center items-center">
-    {#if $interests.length}
+    {#if $interests.length > 0}
       <ul class="text-center font-semibold">
         {#each $interests as { description, label } (label)}
           <li title={description}>

@@ -7,7 +7,7 @@ import { worksFixture } from "../../../../test/fixtures/work.ts";
 import Work from "../index.svelte";
 
 const fixture = worksFixture();
-const firstResult = fixture[0];
+const [firstResult] = fixture;
 const achievement = firstResult.achievements[0].description;
 
 const subject = () => {

@@ -3,10 +3,13 @@ import { onMount } from "svelte";
 
 import { travels } from "../stores/apiStore.ts";
 
-let container: HTMLDivElement;
+let container: HTMLDivElement | undefined = $state();
 let map = $state<google.maps.Map>();
 onMount(() => {
-  map = new window.google.maps.Map(container, {
+  if (!container) {
+    return;
+  }
+  map = new globalThis.google.maps.Map(container, {
     backgroundColor: "#5271ff",
     center: { lat: 48.856_149, lng: 2.338_638_3 },
     clickableIcons: false,
@@ -43,7 +46,7 @@ const travel = (index = 0) => {
 };
 
 $effect(() => {
-  if (map && $travels.length) {
+  if (map && $travels.length > 0) {
     travel();
   }
 });
