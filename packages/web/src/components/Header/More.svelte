@@ -3,7 +3,6 @@ import { fade } from "svelte/transition";
 
 import { BUCKET_URL } from "../../constants.ts";
 import BuildIcon from "../icons/BuildIcon.svelte";
-import EmailIcon from "../icons/EmailIcon.svelte";
 import GithubIcon from "../icons/GithubIcon.svelte";
 import LinkIcon from "../icons/LinkIcon.svelte";
 import MoreIcon from "../icons/MoreIcon.svelte";
@@ -48,20 +47,6 @@ const handleWindowClick = (event: MouseEvent) => {
     bind:this={menu}
     transition:fade={{ duration: 200 }}
   >
-    <li class="hover:text-pink-500">
-      <a
-        aria-label="frank@gairal.com"
-        class="flex w-full p-3 justify-between"
-        href="mailto:frank@gairal.com"
-        rel="noopener noreferrer"
-        tabindex="0"
-        target="_blank"
-        title="frank@gairal.com"
-        ><EmailIcon class="fill-current" fill="" /><span class="ml-2"
-          >frank@gairal.com</span
-        ></a
-      >
-    </li>
     <li class="hover:text-pink-500">
       <a
         aria-label="LinkedIn"
