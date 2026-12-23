@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "group:definitelyTyped",
+    ":maintainLockFilesWeekly"
+  ],
+  "packageRules": [
+    {
+      "groupName": "svelte",
+      "matchPackageNames": ["svelte", "/^svelte-check/", "/^@sveltejs//"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "schedule": ["before 4am on Monday"]
+    }
+  ],
+  "rangeStrategy": "bump"
+}
