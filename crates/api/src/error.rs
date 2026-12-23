@@ -27,3 +27,41 @@ impl IntoResponse for ApiError {
             .into_response()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use axum::body::to_bytes;
+    use serde_json::Value;
+
+    use super::*;
+
+    async fn assert_error_response(error: ApiError, expected_substr: &str) {
+        let response = error.into_response();
+        assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
+        let bytes = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+        let body: Value = serde_json::from_slice(&bytes).unwrap();
+        assert!(
+            body["message"]
+                .as_str()
+                .is_some_and(|msg| msg.contains(expected_substr))
+        );
+    }
+
+    #[tokio::test]
+    async fn into_response_formats_api_errors() {
+        assert_error_response(ApiError::Auth("bad token".to_owned()), "bad token").await;
+        assert_error_response(
+            ApiError::Decode("missing field".to_owned()),
+            "missing field",
+        )
+        .await;
+        assert_error_response(
+            ApiError::Firestore {
+                status: 503,
+                body: "unavailable".to_owned(),
+            },
+            "503",
+        )
+        .await;
+    }
+}

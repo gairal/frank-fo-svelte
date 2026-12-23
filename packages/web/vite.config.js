@@ -77,7 +77,7 @@ export default defineConfig({
       reporter: ["text", "html", "json-summary", "json", "lcov"],
       reportOnFailure: true,
       thresholds: {
-        branches: 60,
+        branches: 80,
         functions: 80,
         lines: 90,
         statements: 80,

@@ -34,3 +34,18 @@ it("can open the more menu", async () => {
   await screen.findByRole("link", { name: "Github" });
   await screen.findByText("v5.0.0-svelte");
 });
+
+it("closes the more menu only when clicking outside", async () => {
+  const user = subject();
+
+  await user.click(await screen.findByRole("button", { name: "more" }));
+  const versionItem = await screen.findByText("v5.0.0-svelte");
+
+  await user.click(versionItem);
+  expect(screen.getByText("v5.0.0-svelte")).not.toBeNull();
+
+  await user.click(document.body);
+  await waitFor(() => {
+    expect(screen.queryByText("v5.0.0-svelte")).toBeNull();
+  });
+});

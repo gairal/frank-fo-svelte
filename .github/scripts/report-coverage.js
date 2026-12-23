@@ -71,7 +71,7 @@ const parseLcov = (content) => {
   };
 };
 
-const MIN_GLOBAL_COVERAGE = 85;
+const MIN_GLOBAL_COVERAGE = 90;
 
 const getStatusBadge = (pct) => {
   const val = Number.parseFloat(pct);
