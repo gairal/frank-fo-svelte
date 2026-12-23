@@ -1,4 +1,4 @@
-import type { Interest } from "../../src/types.ts";
+import type { Interest } from "@frank/types";
 
 export const interestsFixture = (): Interest[] => [
   {
