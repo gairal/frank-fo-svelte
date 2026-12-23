@@ -31,7 +31,7 @@
     "autoprefixer": "^10.4.20",
     "husky": "^9.1.5",
     "jsdom": "^26.0.0",
-    "lint-staged": "^15.2.10",
+    "lint-staged": "^15.5.2",
     "npm": "^11.0.0",
     "postcss": "^8.4.45",
     "sass": "^1.78.0",
