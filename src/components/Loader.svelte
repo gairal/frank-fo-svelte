@@ -3,6 +3,8 @@
 </div>
 
 <style>
+@reference "tailwindcss";
+
 @keyframes loading {
   0%,
   80%,

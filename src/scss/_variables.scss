@@ -1,2 +1,2 @@
-$neon-color-base: theme("colors.purple.200");
-$neon-color-smear: theme("colors.purple.500");
+$neon-color-base: var(--color-purple-200);
+$neon-color-smear: var(--color-purple-500);

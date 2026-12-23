@@ -10,7 +10,7 @@ import MoreIcon from "../icons/MoreIcon.svelte";
 import ResumeIcon from "../icons/ResumeIcon.svelte";
 
 let showMore = $state(false);
-let button: HTMLButtonElement;
+let button: HTMLButtonElement | undefined = $state();
 let menu: HTMLUListElement | undefined = $state();
 
 const toggleMore = () => {

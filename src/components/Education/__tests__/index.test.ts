@@ -7,7 +7,7 @@ import { educationsFixture } from "../../../../test/fixtures/education.ts";
 import Education from "../index.svelte";
 
 const fixture = educationsFixture();
-const firstResult = fixture[0];
+const [firstResult] = fixture;
 const extra = firstResult.extra as string;
 
 const subject = () => {

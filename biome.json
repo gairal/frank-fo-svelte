@@ -88,7 +88,15 @@
           },
           "performance": { "noNamespaceImport": "off" },
           "style": {
-            "noNonNullAssertion": "off"
+            "noNonNullAssertion": "off",
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["camelCase", "kebab-case", "PascalCase"],
+                "requireAscii": true,
+                "strictCase": true
+              }
+            }
           },
           "suspicious": {
             "useExpect": "off"
@@ -124,11 +132,18 @@
       }
     },
     {
-      "includes": ["**/*.scss"],
+      "includes": ["**/*.scss", "src/cookie.css"],
       "linter": {
         "rules": {
-          "correctness": { "noUnknownFunction": "off" },
-          "suspicious": { "noUnknownAtRules": "off" }
+          "style": { "noHexColors": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["test/fixtures/**"],
+      "linter": {
+        "rules": {
+          "complexity": { "noExcessiveLinesPerFunction": "off" }
         }
       }
     }

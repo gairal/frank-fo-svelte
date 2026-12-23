@@ -9,13 +9,13 @@ import XpCard from "../XpCard.svelte";
 onMount(() => {
   title.set("Education");
 
-  if (!$educations.length) {
+  if ($educations.length === 0) {
     fetchData("educations", educations);
   }
 });
 </script>
 
-<section class={["p-2 sm:p-4 pb-0", { "h-full": !$educations.length }]}>
+<section class={["p-2 sm:p-4 pb-0", { "h-full": $educations.length === 0 }]}>
   {#each $educations as {
     dateIn,
     dateOut,

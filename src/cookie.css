@@ -3,22 +3,14 @@
 }
 
 .cookieConsent {
-  @apply flex flex-col justify-between;
+  @apply flex flex-col md:flex-row justify-between;
 
   .cookieConsent__Left {
-    @apply mb-4;
+    @apply mb-4 md:mb-0;
   }
 
   .cookieConsent__Right {
     @apply flex justify-around space-x-2;
-  }
-
-  @screen md {
-    @apply flex-row;
-
-    .cookieConsent__Left {
-      @apply mb-0;
-    }
   }
 }
 

@@ -13,6 +13,18 @@
     {
       "matchManagers": ["github-actions"],
       "schedule": ["before 4am on Monday"]
+    },
+    {
+      "automerge": true,
+      "automergeStrategy": "squash",
+      "automergeType": "pr",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "lockFileMaintenance"
+      ]
     }
   ],
   "rangeStrategy": "bump"

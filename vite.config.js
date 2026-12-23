@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { svelte } from "@sveltejs/vite-plugin-svelte";
+import tailwindcss from "@tailwindcss/vite";
 import { svelteTesting } from "@testing-library/svelte/vite";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -7,6 +8,7 @@ import { VitePWA } from "vite-plugin-pwa";
 // biome-ignore lint/style/noDefaultExport: exception
 export default defineConfig({
   plugins: [
+    tailwindcss(),
     svelte({
       onwarn: (warning, handler) => {
         if (warning.code === "css_unused_selector") {
