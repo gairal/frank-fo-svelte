@@ -1,12 +1,10 @@
 <script lang="ts">
 import { fade } from "svelte/transition";
 
-import { BUCKET_URL } from "../../constants.ts";
 import BuildIcon from "../icons/BuildIcon.svelte";
 import GithubIcon from "../icons/GithubIcon.svelte";
 import LinkIcon from "../icons/LinkIcon.svelte";
 import MoreIcon from "../icons/MoreIcon.svelte";
-import ResumeIcon from "../icons/ResumeIcon.svelte";
 
 let showMore = $state(false);
 let button: HTMLButtonElement | undefined = $state();
@@ -57,18 +55,6 @@ const handleWindowClick = (event: MouseEvent) => {
         target="_blank"
         title="LinkedIn"
         ><LinkIcon class="fill-current" fill="" />LinkedIn</a
-      >
-    </li>
-    <li class="hover:text-pink-500">
-      <a
-        class="flex w-full p-3 justify-between"
-        download=""
-        href="{BUCKET_URL}/pdf/frank.gairal.pdf"
-        rel="noopener noreferrer"
-        tabindex="-1"
-        target="_blank"
-        title="CV"
-        ><ResumeIcon class="fill-current" fill="" />resume.pdf</a
       >
     </li>
     <li class="hover:text-pink-500">
