@@ -1,5 +1,6 @@
 <script lang="ts">
 import { intlFormat } from "date-fns";
+import type { Snippet } from "svelte";
 import { expoInOut as easing } from "svelte/easing";
 import { slide } from "svelte/transition";
 
@@ -9,33 +10,45 @@ import H2 from "./H2.svelte";
 import FoldIcon from "./icons/FoldIcon.svelte";
 import UnfoldIcon from "./icons/UnfoldIcon.svelte";
 
-export let dateIn: string;
-export let dateOut = "";
-export let headline: string;
-export let img: string;
-export let name: string;
-export let place: string;
-export let title: string;
-
-let inDate: string;
-$: inDate = intlFormat(new Date(dateIn), {
-  month: "numeric",
-  year: "numeric",
-});
-
-let outDate: string;
-$: {
-  if (dateOut) {
-    outDate = intlFormat(new Date(dateOut), {
-      month: "numeric",
-      year: "numeric",
-    });
-  } else {
-    outDate = "current";
-  }
+interface Props {
+  dateIn: string;
+  dateOut?: string;
+  headline: string;
+  img: string;
+  name: string;
+  place: string;
+  title: string;
+  children?: Snippet;
 }
 
-let expanded = false;
+let {
+  dateIn,
+  dateOut = "",
+  headline,
+  img,
+  name,
+  place,
+  title,
+  children,
+}: Props = $props();
+
+const inDate = $derived(
+  intlFormat(new Date(dateIn), {
+    month: "numeric",
+    year: "numeric",
+  }),
+);
+
+const outDate = $derived(
+  dateOut
+    ? intlFormat(new Date(dateOut), {
+        month: "numeric",
+        year: "numeric",
+      })
+    : "current",
+);
+
+let expanded = $state(false);
 const handleClick = () => {
   expanded = !expanded;
 };
@@ -43,9 +56,8 @@ const handleClick = () => {
 
 <Card class="mb-2 sm:mb-4 w-full hover:bg-pink-500 transition-colors">
   <button
-    class:cursor-default={!$$slots.default}
-    class="flex space-x-4 w-full text-left"
-    on:click={$$slots.default ? handleClick : undefined}
+    class={["flex space-x-4 w-full text-left", { "cursor-default": !children }]}
+    onclick={children ? handleClick : undefined}
     type="button"
   >
     <img
@@ -68,7 +80,7 @@ const handleClick = () => {
       <p>{headline}</p>
     </div>
 
-    {#if $$slots.default}
+    {#if children}
       <div class="hidden sm:block self-center">
         {#if expanded}
           <FoldIcon class="w-12" />
@@ -78,13 +90,13 @@ const handleClick = () => {
       </div>
     {/if}
   </button>
-  {#if $$slots.default}
+  {#if children}
     {#if expanded}
       <div
         class="font-mono text-sm"
         transition:slide={{ duration: 500, easing }}
       >
-        <slot />
+        {@render children()}
       </div>
     {/if}
   {/if}

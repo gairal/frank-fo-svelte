@@ -4,7 +4,7 @@ import { onMount } from "svelte";
 import { travels } from "../stores/apiStore";
 
 let container: HTMLDivElement;
-let map: google.maps.Map;
+let map = $state<google.maps.Map>();
 onMount(() => {
   map = new window.google.maps.Map(container, {
     backgroundColor: "#5271ff",
@@ -20,7 +20,7 @@ onMount(() => {
 
 const travel = (index = 0) => {
   const { place, coordinates } = $travels[index] ?? {};
-  if (!place) {
+  if (!place || !map) {
     return;
   }
 
@@ -41,9 +41,11 @@ const travel = (index = 0) => {
   setTimeout(() => travel(index + 1), 2000);
 };
 
-$: if (map && $travels.length) {
-  travel();
-}
+$effect(() => {
+  if (map && $travels.length) {
+    travel();
+  }
+});
 </script>
 
-<div class="w-full h-1/3" bind:this={container} />
+<div class="w-full h-1/3" bind:this={container}></div>

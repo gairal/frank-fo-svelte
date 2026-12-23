@@ -1,8 +1,14 @@
 <script lang="ts">
+import type { Snippet } from "svelte";
 import { Link } from "svelte-routing";
 import type { GetPropsParams } from "svelte-routing/types/Link";
 
-export let to: string;
+interface Props {
+  to: string;
+  children?: Snippet;
+}
+
+let { to, children }: Props = $props();
 
 const getProps = ({ isCurrent }: GetPropsParams) => ({
   class: `flex justify-center items-center p-3 rounded-xl bg-indigo-900 nav-link${
@@ -11,4 +17,4 @@ const getProps = ({ isCurrent }: GetPropsParams) => ({
 });
 </script>
 
-<Link {to} {getProps}><slot /></Link>
+<Link {to} {getProps}>{@render children?.()}</Link>

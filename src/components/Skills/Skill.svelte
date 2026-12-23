@@ -4,7 +4,11 @@ import Card from "../Card.svelte";
 import H2 from "../H2.svelte";
 import Progress from "./Progress.svelte";
 
-export let category: SkillByCategory;
+interface Props {
+  category: SkillByCategory;
+}
+
+let { category }: Props = $props();
 </script>
 
 <Card class="inline-block w-full">
