@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/svelte";
-import { expect, test as it } from "vitest";
+import { expect, it } from "vitest";
 
 import { fetchMock } from "../../../../test/fetch.ts";
 import { skillsFixtures } from "../../../../test/fixtures/skill.ts";

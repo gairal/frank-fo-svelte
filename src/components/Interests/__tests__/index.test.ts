@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/svelte";
-import { beforeEach, test as it } from "vitest";
+import { beforeEach, it } from "vitest";
 
 import { fetchMock } from "../../../../test/fetch.ts";
 import { interestsFixture } from "../../../../test/fixtures/interest.ts";

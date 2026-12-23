@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { test as it, vi } from "vitest";
+import { it, vi } from "vitest";
 
 import { fetchMock } from "../../test/fetch.ts";
 import App from "../App.svelte";
