@@ -29,7 +29,7 @@
     "@types/google.maps": "^3.57.0",
     "@types/gtag.js": "^0.0.20",
     "autoprefixer": "^10.4.20",
-    "husky": "^9.1.5",
+    "husky": "^9.1.7",
     "jsdom": "^26.0.0",
     "lint-staged": "^15.2.10",
     "npm": "^11.0.0",
