@@ -1,3 +1,5 @@
+use std::time::Duration;
+
 use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode, header};
 use frank_api::app::build_router;
@@ -28,8 +30,12 @@ async fn mock_query(server: &MockServer, response: ResponseTemplate) {
 }
 
 fn test_app(server: &MockServer) -> axum::Router {
+    test_app_with_ttl(server, Duration::from_secs(300))
+}
+
+fn test_app_with_ttl(server: &MockServer, cache_ttl: Duration) -> axum::Router {
     let firestore = FirestoreService::with_base_url(format!("{}/v1", server.uri()), "test-project");
-    build_router(firestore, Vec::new())
+    build_router(firestore, Vec::new(), cache_ttl)
 }
 
 #[test]
@@ -37,6 +43,7 @@ fn app_config_resolves_defaults_and_custom_values() {
     let defaults = AppConfig::from_lookup(lookup_from(&[]));
     assert_eq!(defaults.port, 8000);
     assert_eq!(defaults.log_level, "error");
+    assert_eq!(defaults.cache_ttl, Duration::from_secs(300));
     assert!(defaults.allowed_origins.is_empty());
     assert_eq!(
         defaults.firestore,
@@ -46,6 +53,7 @@ fn app_config_resolves_defaults_and_custom_values() {
     let custom = AppConfig::from_lookup(lookup_from(&[
         ("PORT", "9090"),
         ("LOG_LEVEL", "info"),
+        ("CACHE_TTL_SECONDS", "600"),
         (
             "ALLOWED_ORIGINS",
             "https://web.example, https://preview.example ;  ",
@@ -54,6 +62,7 @@ fn app_config_resolves_defaults_and_custom_values() {
     ]));
     assert_eq!(custom.port, 9090);
     assert_eq!(custom.log_level, "info");
+    assert_eq!(custom.cache_ttl, Duration::from_secs(600));
     assert_eq!(
         custom.allowed_origins,
         vec!["https://web.example", "https://preview.example"]
@@ -475,7 +484,7 @@ async fn cors_allows_defaults_and_configured_origins() {
     let firestore = FirestoreService::from_config(&config.firestore)
         .await
         .unwrap();
-    let app = build_router(firestore, config.allowed_origins);
+    let app = build_router(firestore, config.allowed_origins, config.cache_ttl);
 
     for origin in [
         "https://frank.gairal.com",
@@ -517,4 +526,182 @@ async fn cors_allows_defaults_and_configured_origins() {
             .get(header::ACCESS_CONTROL_ALLOW_ORIGIN)
             .is_none()
     );
+}
+
+#[tokio::test]
+async fn caches_responses_and_sets_cache_control_header() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(
+            "/v1/projects/test-project/databases/(default)/documents:runQuery",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([])))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let app = test_app_with_ttl(&server, Duration::from_secs(300));
+
+    let first = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(first.status(), StatusCode::OK);
+    assert_eq!(
+        first
+            .headers()
+            .get(header::CACHE_CONTROL)
+            .and_then(|v| v.to_str().ok()),
+        Some("public, max-age=300")
+    );
+    let first_body = to_bytes(first.into_body(), usize::MAX).await.unwrap();
+
+    let second = app
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(second.status(), StatusCode::OK);
+    assert_eq!(
+        second
+            .headers()
+            .get(header::CACHE_CONTROL)
+            .and_then(|v| v.to_str().ok()),
+        Some("public, max-age=300")
+    );
+    let second_body = to_bytes(second.into_body(), usize::MAX).await.unwrap();
+    assert_eq!(first_body, second_body);
+}
+
+#[tokio::test]
+async fn cache_expires_after_ttl() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(
+            "/v1/projects/test-project/databases/(default)/documents:runQuery",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([])))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let app = test_app_with_ttl(&server, Duration::from_millis(20));
+
+    let first = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/skills")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(first.status(), StatusCode::OK);
+
+    tokio::time::sleep(Duration::from_millis(35)).await;
+
+    let second = app
+        .oneshot(
+            Request::builder()
+                .uri("/skills")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(second.status(), StatusCode::OK);
+}
+
+#[tokio::test]
+async fn zero_ttl_bypasses_cache_and_sets_no_store() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(
+            "/v1/projects/test-project/databases/(default)/documents:runQuery",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([])))
+        .expect(2)
+        .mount(&server)
+        .await;
+
+    let app = test_app_with_ttl(&server, Duration::ZERO);
+
+    for _ in 0..2 {
+        let res = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .uri("/educations")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(
+            res.headers()
+                .get(header::CACHE_CONTROL)
+                .and_then(|v| v.to_str().ok()),
+            Some("no-store")
+        );
+    }
+}
+
+#[tokio::test]
+async fn errors_are_not_cached() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path(
+            "/v1/projects/test-project/databases/(default)/documents:runQuery",
+        ))
+        .respond_with(ResponseTemplate::new(500).set_body_string("boom"))
+        .up_to_n_times(1)
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path(
+            "/v1/projects/test-project/databases/(default)/documents:runQuery",
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!([])))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let app = test_app_with_ttl(&server, Duration::from_secs(300));
+
+    let first = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(first.status(), StatusCode::INTERNAL_SERVER_ERROR);
+    assert!(first.headers().get(header::CACHE_CONTROL).is_none());
+
+    let second = app
+        .oneshot(
+            Request::builder()
+                .uri("/works")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(second.status(), StatusCode::OK);
 }
