@@ -1,17 +1,19 @@
 import { vi } from "vitest";
-import { app } from "../app";
-import { PORT } from "../env";
-import "../index";
 
-const mockListen = vi.fn();
+const { mockListen } = vi.hoisted(() => ({
+  mockListen: vi.fn(),
+}));
 
-vi.mock("../app", () => ({ app: { listen: vi.fn() } }));
+vi.mock("../app", () => ({ app: { listen: mockListen } }));
 
 afterEach(() => {
   mockListen.mockClear();
 });
 
-it("server works", () => {
-  expect(app.listen).toHaveBeenCalledTimes(1);
-  expect(app.listen).toHaveBeenCalledWith(PORT, expect.any(Function));
+it("server works", async () => {
+  const { PORT } = await import("../env");
+  await import("../index");
+
+  expect(mockListen).toHaveBeenCalledTimes(1);
+  expect(mockListen).toHaveBeenCalledWith(PORT, expect.any(Function));
 });
