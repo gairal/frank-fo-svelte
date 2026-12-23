@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/svelte": "^5.4.2",
     "@testing-library/user-event": "^14.6.15",
@@ -39,15 +39,15 @@
     "tailwindcss": "^3.4.19",
     "tslib": "^2.9.1",
     "typescript": "^5.9.3",
-    "vite": "^6.4.6",
-    "vitest": "^3.2.7",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
     "vitest-fetch-mock": "^0.4.5",
-    "vite-plugin-pwa": "^0.21.2"
+    "vite-plugin-pwa": "^2.0.0"
   },
   "dependencies": {
-    "@beyonk/gdpr-cookie-consent-banner": "^12.1.6",
+    "@beyonk/gdpr-cookie-consent-banner": "^16.0.3",
     "date-fns": "^4.4.0",
-    "svelte": "^4.2.20",
+    "svelte": "^5.63.0",
     "svelte-click-outside": "^1.0.0",
     "svelte-routing": "^2.13.0"
   },

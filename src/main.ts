@@ -1,4 +1,5 @@
 import { registerSW } from "virtual:pwa-register";
+import { mount } from "svelte";
 
 import App from "./App.svelte";
 import { isMapReady } from "./stores/appStore";
@@ -10,4 +11,4 @@ registerSW();
 window.initMap = () => isMapReady.set(true);
 
 // biome-ignore lint/style/noDefaultExport: exception
-export default new App({ target: document.body });
+export default mount(App, { target: document.body });
