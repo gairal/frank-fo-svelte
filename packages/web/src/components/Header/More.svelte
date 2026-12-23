@@ -72,7 +72,8 @@ const handleWindowClick = (event: MouseEvent) => {
     <li
       class="flex w-full p-3 justify-between hover:text-pink-500 border-t border-t-pink-500"
     >
-      <BuildIcon class="fill-current" fill="" />v5.0.0-svelte
+      <BuildIcon class="fill-current" fill="" />v{import.meta.env
+        .VITE_APP_VERSION}-svelte
     </li>
   </ul>
 {/if}

@@ -1,12 +1,20 @@
 import { render, screen, waitFor } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 
-import RouterHost from "../../../../test/RouterHost.svelte";
+import { router } from "../../../router.svelte.ts";
+import Header from "../index.svelte";
+
+const VERSION_LABEL = `v${import.meta.env.VITE_APP_VERSION}-svelte`;
+
+beforeEach(() => {
+  globalThis.history.replaceState({}, "", "/");
+  router.sync();
+});
 
 const subject = () => {
   const user = userEvent.setup();
-  render(RouterHost);
+  render(Header);
   return user;
 };
 
@@ -30,20 +38,20 @@ it("can open the more menu", async () => {
 
   await screen.findByRole("link", { name: "LinkedIn" });
   await screen.findByRole("link", { name: "Github" });
-  await screen.findByText("v5.0.0-svelte");
+  await screen.findByText(VERSION_LABEL);
 });
 
 it("closes the more menu only when clicking outside", async () => {
   const user = subject();
 
   await user.click(await screen.findByRole("button", { name: "more" }));
-  const versionItem = await screen.findByText("v5.0.0-svelte");
+  const versionItem = await screen.findByText(VERSION_LABEL);
 
   await user.click(versionItem);
-  expect(screen.getByText("v5.0.0-svelte")).not.toBeNull();
+  expect(screen.getByText(VERSION_LABEL)).not.toBeNull();
 
   await user.click(document.body);
   await waitFor(() => {
-    expect(screen.queryByText("v5.0.0-svelte")).toBeNull();
+    expect(screen.queryByText(VERSION_LABEL)).toBeNull();
   });
 });

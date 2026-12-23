@@ -1,10 +1,20 @@
 <script lang="ts">
 import GdprBanner from "@beyonk/gdpr-cookie-consent-banner";
 
-const initAnalytics = () => {
-  // biome-ignore lint/style/useNamingConvention: no alternative
-  globalThis.gtag("consent", "update", { analytics_storage: "granted" });
+const handleAnalyticsConsent = (event: Event) => {
+  const { detail } = event as CustomEvent<{ agreed?: boolean }>;
+  if (detail?.agreed) {
+    // biome-ignore lint/style/useNamingConvention: no alternative
+    globalThis.gtag("consent", "update", { analytics_storage: "granted" });
+  }
 };
+
+$effect(() => {
+  globalThis.addEventListener("consent:analytics", handleAnalyticsConsent);
+  return () => {
+    globalThis.removeEventListener("consent:analytics", handleAnalyticsConsent);
+  };
+});
 </script>
 
 <GdprBanner
@@ -25,6 +35,5 @@ const initAnalytics = () => {
   }}
   cookieName="frank-gairal-cookie-consent"
   description="Cookies are used for anonymous statistical purposes"
-  on:analytics={initAnalytics}
   showEditIcon={false}
 />

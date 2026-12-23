@@ -1,9 +1,15 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { it, vi } from "vitest";
+import { beforeEach, it, vi } from "vitest";
 
 import App from "../App.svelte";
 import { createResumeData } from "../resumeData.ts";
+import { router } from "../router.svelte.ts";
+
+beforeEach(() => {
+  globalThis.history.replaceState({}, "", "/");
+  router.sync();
+});
 
 const subject = async (transport: (url: string) => Promise<Response>) => {
   const user = userEvent.setup();
