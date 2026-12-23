@@ -1,4 +1,4 @@
-export interface Category {
+interface Category {
   label: string;
 }
 
@@ -19,7 +19,7 @@ export interface Interest {
   label: string;
 }
 
-export interface Skill {
+interface Skill {
   description?: string;
   label: string;
   level?: number;
