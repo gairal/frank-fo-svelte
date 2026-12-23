@@ -1,15 +1,18 @@
 {
   "compilerOptions": {
-    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": false,
+    "esModuleInterop": true,
+    "lib": ["ESNext"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmit": false,
     "outDir": "./dist",
-    "types": ["vitest/globals"]
+    "rootDir": "./src",
+    "target": "ESNext",
+    "types": ["node", "vitest/globals"],
+    "verbatimModuleSyntax": false
   },
-  "exclude": [
-    "./__mocks__",
-    "./dist/**/*",
-    "./node_modules",
-    "./src/**/__tests__"
-  ],
-  "extends": "@tsconfig/node22/tsconfig.json",
+  "exclude": ["./dist/**/*", "./node_modules", "./src/**/__tests__"],
+  "extends": "../../tsconfig.options.json",
   "include": ["src/**/*.ts"]
 }

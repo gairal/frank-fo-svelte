@@ -4,6 +4,7 @@ type LogLevel = "debug" | "error" | "info";
 
 config();
 
-export const LOG_LEVEL: LogLevel =
-  (process.env.LOG_LEVEL as LogLevel) || "error";
-export const PORT = Number(process.env.PORT) || 8000;
+const { LOG_LEVEL: logLevel, PORT: port } = process.env;
+
+export const LOG_LEVEL: LogLevel = (logLevel as LogLevel) || "error";
+export const PORT = Number(port) || 8000;

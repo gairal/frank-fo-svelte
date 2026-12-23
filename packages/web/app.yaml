@@ -1,4 +1,4 @@
-runtime: nodejs16
+runtime: nodejs26
 
 handlers:
   - url: /(.*\..+)$
