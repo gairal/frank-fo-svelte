@@ -11,6 +11,6 @@
     "policy-violation": "off"
   },
   "workspaces": {
-    "packages": ["packages/web"]
+    "packages": ["packages/web", "packages/api"]
   }
 }

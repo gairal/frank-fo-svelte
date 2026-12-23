@@ -14,11 +14,14 @@
   "private": true,
   "scripts": {
     "build": "bun --filter '*' build",
+    "build:api": "bun --filter @frank/api build",
     "build:web": "bun --filter @frank/web build",
     "check": "bun --filter '*' --if-present check",
     "check:web": "bun --filter @frank/web check",
+    "deploy:api": "bun --filter @frank/api deploy",
     "deploy:web": "bun --filter @frank/web deploy",
     "dev": "bun --filter '*' dev",
+    "dev:api": "bun --filter @frank/api dev",
     "dev:web": "bun --filter @frank/web dev",
     "fallow": "fallow",
     "lint": "biome check",
@@ -26,6 +29,7 @@
     "prepare": "husky",
     "preview:web": "bun --filter @frank/web preview",
     "test": "bun --filter '*' test",
+    "test:api": "bun --filter @frank/api test",
     "test:cov": "bun --filter '*' --if-present test:cov",
     "test:web": "bun --filter @frank/web test",
     "typecheck": "bun --filter '*' typecheck"
