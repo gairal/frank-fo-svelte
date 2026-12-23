@@ -2,7 +2,6 @@
 import { Route, Router } from "svelte-routing";
 
 import Education from "./Education/index.svelte";
-import Interests from "./Interests/index.svelte";
 import Skills from "./Skills/index.svelte";
 import Sunset from "./Sunset.svelte";
 import Work from "./Work/index.svelte";
@@ -15,7 +14,6 @@ import Work from "./Work/index.svelte";
     <Route path="/"><Work /></Route>
     <Route path="education"><Education /></Route>
     <Route path="skills"><Skills /></Route>
-    <Route path="interests"><Interests /></Route>
   </Router>
 </main>
 

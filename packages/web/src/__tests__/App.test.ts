@@ -25,7 +25,6 @@ it("displays default vue", async () => {
   // header
   await screen.findByRole("link", { name: "Work" });
   await screen.findByRole("link", { name: "Education" });
-  await screen.findByRole("link", { name: "Interests" });
   await screen.findByRole("link", { name: "Skills" });
 
   await screen.findByRole("button", { name: "more" });
@@ -46,7 +45,4 @@ it("routes requests", async () => {
 
   await user.click(await screen.findByRole("link", { name: "Skills" }));
   await screen.findByRole("heading", { name: "Skills" });
-
-  await user.click(await screen.findByRole("link", { name: "Interests" }));
-  await screen.findByRole("heading", { name: "Interests" });
 });

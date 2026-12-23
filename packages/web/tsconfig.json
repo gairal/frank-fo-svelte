@@ -2,7 +2,7 @@
   "compilerOptions": {
     "checkJs": false,
     "resolveJsonModule": false,
-    "types": ["google.maps", "gtag.js"],
+    "types": ["gtag.js"],
     "useDefineForClassFields": true
   },
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],

@@ -15,12 +15,6 @@
         <mobile:mobile/>
     </url>
     <url>
-        <loc>https://frank.gairal.rocks/interests</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
-        <mobile:mobile/>
-    </url>
-    <url>
         <loc>https://frank.gairal.rocks/skills</loc>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
