@@ -1,2 +1,2 @@
-runtime: nodejs20
+runtime: nodejs26
 service: api
