@@ -6,7 +6,7 @@ import Menu from "./Menu.svelte";
 import More from "./More.svelte";
 import Nav from "./Nav.svelte";
 
-let expanded = false;
+let expanded = $state(false);
 
 const handleClick = () => {
   expanded = !expanded;
@@ -30,12 +30,12 @@ const handleClick = () => {
       </h1>
       <Nav class="hidden md:flex space-x-4 z-20" />
       <div>
-        <Menu on:click={handleClick} />
+        <Menu onclick={handleClick} />
         <More />
       </div>
     </div>
     {#if expanded}
-      <Nav on:click={handleClick} class="flex flex-col md:hidden space-y-4" />
+      <Nav onclick={handleClick} class="flex flex-col md:hidden space-y-4" />
     {/if}
   </header>
 </Router>

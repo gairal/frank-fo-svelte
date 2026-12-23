@@ -1,5 +1,4 @@
 <script lang="ts">
-import ClickOutside from "svelte-click-outside/src/index.svelte";
 import { fade } from "svelte/transition";
 
 import { BUCKET_URL } from "../../constants";
@@ -10,30 +9,45 @@ import LinkIcon from "../icons/LinkIcon.svelte";
 import MoreIcon from "../icons/MoreIcon.svelte";
 import ResumeIcon from "../icons/ResumeIcon.svelte";
 
-let showMore = false;
+let showMore = $state(false);
 let button: HTMLButtonElement;
+let menu: HTMLUListElement | undefined = $state();
 
 const toggleMore = () => {
   showMore = !showMore;
 };
+
+const handleWindowClick = (event: MouseEvent) => {
+  const target = event.target as Node | null;
+  if (
+    showMore &&
+    target &&
+    !menu?.contains(target) &&
+    !button?.contains(target)
+  ) {
+    showMore = false;
+  }
+};
 </script>
+
+<svelte:window onclick={handleWindowClick} />
 
 <button
   aria-label="more"
   bind:this={button}
   class="p-3 rounded-full hover:bg-pink-500 z-20"
   type="button"
-  on:click={toggleMore}
+  onclick={toggleMore}
 >
   <MoreIcon />
 </button>
 
 {#if showMore}
-  <ClickOutside exclude={[button]} on:clickoutside={toggleMore}>
-    <ul
-      class="absolute px-4 py-2 bg-indigo-900 border-neon top-16 right-5 z-20"
-      transition:fade={{ duration: 200 }}
-    >
+  <ul
+    bind:this={menu}
+    class="absolute px-4 py-2 bg-indigo-900 border-neon top-16 right-5 z-20"
+    transition:fade={{ duration: 200 }}
+  >
       <li class="hover:text-pink-500">
         <a
           aria-label="frank@gairal.com"
@@ -86,6 +100,5 @@ const toggleMore = () => {
       >
         <BuildIcon class="fill-current" fill="" />v5.0.0-svelte
       </li>
-    </ul></ClickOutside
-  >
+    </ul>
 {/if}

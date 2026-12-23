@@ -15,7 +15,7 @@ onMount(() => {
 });
 </script>
 
-<section class="p-2 sm:p-4 pb-0" class:h-full={!$works.length}>
+<section class={["p-2 sm:p-4 pb-0", { "h-full": !$works.length }]}>
   {#each $works as { achievements, company, dateIn, dateOut, description, image, place, title } (`${company}-${dateIn}`)}
     <XpCard
       {dateIn}

@@ -1,7 +1,11 @@
 <script lang="ts">
 import { quartOut as easing } from "svelte/easing";
 
-export let level: number;
+interface Props {
+  level: number;
+}
+
+let { level }: Props = $props();
 
 const expand = (
   _node: Element,
@@ -17,4 +21,4 @@ const expand = (
   class="absolute h-full bg-pink-500 rounded-r-sm transition-all ease-in-out delay-1000"
   style={`width: ${level}%;`}
   in:expand={{ duration: level * 10, width: level }}
-/>
+></div>

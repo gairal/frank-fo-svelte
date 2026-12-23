@@ -4,15 +4,19 @@ import { slide } from "svelte/transition";
 
 import Link from "./Link.svelte";
 
-let className: string;
-export { className as class };
+interface Props {
+  class?: string;
+  onclick?: () => void;
+}
+
+let { class: className = "", onclick }: Props = $props();
 </script>
 
-<!-- svelte-ignore a11y-click-events-have-key-events -->
-<nav class={className} on:click transition:slide={{ duration: 300, easing }}>
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<nav class={className} {onclick} transition:slide={{ duration: 300, easing }}>
   <Link to="/">Work</Link>
   <Link to="education">Education</Link>
   <Link to="skills">Skills</Link>
   <Link to="interests">Interests</Link>
-  <div />
+  <div></div>
 </nav>

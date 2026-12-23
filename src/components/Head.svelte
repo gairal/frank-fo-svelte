@@ -1,11 +1,13 @@
 <script lang="ts">
 import { title } from "../stores/appStore";
 
-let pageTitle: string;
-$: {
-  pageTitle = $title ? `Frank Gairal \u2014 ${$title}` : "Frank Gairal";
+const pageTitle = $derived(
+  $title ? `Frank Gairal \u2014 ${$title}` : "Frank Gairal",
+);
+
+$effect(() => {
   document.title = pageTitle;
-}
+});
 </script>
 
 <svelte:head>

@@ -15,7 +15,7 @@ onMount(() => {
 });
 </script>
 
-<section class="p-4 pb-0" class:h-full={!$skills.length}>
+<section class={["p-4 pb-0", { "h-full": !$skills.length }]}>
   {#if $skills.length}
     <div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4">
       {#each $skills as category (category.label)}

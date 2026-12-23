@@ -1,7 +1,10 @@
 <script lang="ts">
-let className = "";
-export { className as class };
-export let fill = "#ffffff";
+interface Props {
+  class?: string;
+  fill?: string;
+}
+
+let { class: className = "", fill = "#ffffff" }: Props = $props();
 </script>
 
 <svg
