@@ -18,10 +18,7 @@ const subject = async () => {
 // avoid logging the network error below
 vi.spyOn(console, "error").mockReturnValue(undefined);
 
-/**
- * the addition of the cookie consent brakes these tests
- */
-test.skip("displays default vue", async () => {
+test("displays default vue", async () => {
   fetchMock.mockResponse(JSON.stringify([]));
   await subject();
 
@@ -38,18 +35,18 @@ test.skip("displays default vue", async () => {
   await screen.findByRole("heading", { name: "Work" });
 });
 
-test.skip("routes requests", async () => {
+test("routes requests", async () => {
   fetchMock.mockRejectOnce(new Error("NETWORK ERROR"));
   const user = await subject();
 
   await screen.findByRole("alert");
 
-  user.click(await screen.findByRole("link", { name: "Education" }));
+  await user.click(await screen.findByRole("link", { name: "Education" }));
   await screen.findByRole("heading", { name: "Education" });
 
-  user.click(await screen.findByRole("link", { name: "Skills" }));
+  await user.click(await screen.findByRole("link", { name: "Skills" }));
   await screen.findByRole("heading", { name: "Skills" });
 
-  user.click(await screen.findByRole("link", { name: "Interests" }));
+  await user.click(await screen.findByRole("link", { name: "Interests" }));
   await screen.findByRole("heading", { name: "Interests" });
 });
