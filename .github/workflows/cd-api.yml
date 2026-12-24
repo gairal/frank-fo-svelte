@@ -72,9 +72,10 @@ jobs:
           service: ${{ env.SERVICE }}
           image: eu.gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE }}:${{ github.sha }}
           region: ${{ env.REGION }}
-          flags: "--allow-unauthenticated"
+          flags: "--allow-unauthenticated --max-instances=2"
           env_vars: |
             ALLOWED_ORIGINS=${{ vars.ALLOWED_ORIGINS }}
+            CACHE_TTL_SECONDS=300
             GOOGLE_CLOUD_PROJECT=${{ env.PROJECT_ID }}
             LOG_LEVEL=info
 

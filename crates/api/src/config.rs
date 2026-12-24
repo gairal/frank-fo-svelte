@@ -1,3 +1,8 @@
+use std::time::Duration;
+
+/// Default in-memory and HTTP cache TTL in seconds (5 minutes).
+pub const DEFAULT_CACHE_TTL_SECS: u64 = 300;
+
 /// Firestore backend connection configuration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FirestoreConfig {
@@ -14,6 +19,7 @@ pub enum FirestoreConfig {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AppConfig {
     pub allowed_origins: Vec<String>,
+    pub cache_ttl: Duration,
     pub firestore: FirestoreConfig,
     pub log_level: String,
     pub port: u16,
@@ -39,6 +45,11 @@ impl AppConfig {
 
         let allowed_origins =
             get_var("ALLOWED_ORIGINS").map_or_default(|raw| parse_allowed_origins(&raw));
+
+        let cache_ttl_secs = get_var("CACHE_TTL_SECONDS")
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(DEFAULT_CACHE_TTL_SECS);
+        let cache_ttl = Duration::from_secs(cache_ttl_secs);
 
         let env_project = get_var("GOOGLE_CLOUD_PROJECT")
             .filter(|value| !value.is_empty())
@@ -69,6 +80,7 @@ impl AppConfig {
 
         Self {
             allowed_origins,
+            cache_ttl,
             firestore,
             log_level,
             port,

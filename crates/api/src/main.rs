@@ -17,7 +17,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .init();
 
     let firestore = FirestoreService::from_config(&config.firestore).await?;
-    let router = build_router(firestore, config.allowed_origins);
+    let router = build_router(firestore, config.allowed_origins, config.cache_ttl);
     let addr = SocketAddr::from(([0, 0, 0, 0], config.port));
     let listener = tokio::net::TcpListener::bind(addr).await?;
 

@@ -72,7 +72,7 @@ jobs:
           service: ${{ env.SERVICE }}
           image: eu.gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE }}:${{ github.sha }}
           region: ${{ env.REGION }}
-          flags: "--allow-unauthenticated"
+          flags: "--allow-unauthenticated --max-instances=2"
 
       - name: Print deployed URL
         run: echo "${{ steps.deploy.outputs.url }}"
