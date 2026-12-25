@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "duplicates": {
+  "duplication": {
     "minOccurrences": 3
   },
   "entry": ["packages/web/svelte.config.js"],
@@ -10,10 +10,12 @@
     "packages/types/generated/**"
   ],
   "rules": {
+    "boundary-call-violation": "off",
+    "boundary-coverage": "off",
     "boundary-violation": "off",
     "policy-violation": "off"
   },
   "workspaces": {
-    "packages": ["packages/web", "packages/types"]
+    "patterns": ["packages/web", "packages/types"]
   }
 }
