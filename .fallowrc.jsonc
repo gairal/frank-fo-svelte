@@ -9,12 +9,6 @@
     ".github/scripts/**",
     "packages/types/generated/**"
   ],
-  "rules": {
-    "boundary-call-violation": "off",
-    "boundary-coverage": "off",
-    "boundary-violation": "off",
-    "policy-violation": "off"
-  },
   "workspaces": {
     "patterns": ["packages/web", "packages/types"]
   }
